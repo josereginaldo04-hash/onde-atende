@@ -28,12 +28,14 @@ footer{padding:24px;text-align:center;color:#5b6b66}
 <select id="tipo"><option>Fisioterapia</option><option>Nutricionista</option><option>Clínico geral</option><option>Neurologista</option><option>Cardiologista</option><option>Ortopedista</option><option>Dentista</option><option>Exames / laboratório</option></select>
 <label>3. Seu bairro</label>
 <input id="bairro" value="Ipsep, Recife" placeholder="Ex.: Ipsep, Recife">
+<label>4. Cidade</label>
+<select id="cidade"><option>Recife e Olinda</option><option>Só Recife</option><option>Só Olinda</option></select>
 <button onclick="buscar()">🔎 Procurar perto de mim</button>
 </div>
-<h2 id="titulo">Lugares perto do Ipsep</h2>
+<h2 id="titulo">Lugares perto do Ipsep</h2><p id="resumo"></p>
 <div class="card"><h3>🗺️ Mapa da região</h3><iframe title="Mapa do Ipsep" src="https://www.google.com/maps?q=Ipsep,+Recife,+PE&output=embed" style="width:100%;height:320px;border:0;border-radius:12px" loading="lazy"></iframe><p>Toque no mapa pra ampliar e ver as ruas.</p></div>
 <div class="grid" id="lista"></div>
-<div class="card aviso">Clínicas reais de Recife e Olinda. Onde está “confirmar plano por telefone”, ligue antes pra confirmar se aceita o seu plano.</div>
+<div class="card aviso">Clínicas reais de Recife e Olinda, sem rede pública do SUS misturada. Onde está “confirmar plano por telefone”, ligue antes pra confirmar se aceita o seu plano. Hapclínica é só Hapvida.</div>
 <div class="card"><h3>Como vai funcionar</h3><p>Você escolhe o plano e o tipo de consulta. O site mostra as clínicas mais próximas que aceitam aquele plano, com endereço, telefone e como chegar.</p></div>
 </div>
 <footer>Onde Atende? · feito pra quem tem plano e não acha onde usar</footer>
@@ -66,23 +68,13 @@ var EXEMPLOS=[
 {n:"Clínica Cardiológica Luiz Eduardo Magalhães",tipo:"Cardiologista",b:"Praça Miguel de Cervantes, 97, Recife",km:"Recife",planos:["Confirmar plano por telefone"],tel:"(81) 3033-0382"},
 {n:"Clínica Ínsula — Clínico e Geriatria",tipo:"Clínico geral",b:"R. Cardeal Arcoverde, 260, Recife",km:"Recife",planos:["Confirmar plano por telefone"],tel:"(81) 99125-6105"},
 {n:"Clínica Edgard Pessoa de Melo Junior",tipo:"Clínico geral",b:"R. Sant'Anna, 267, Recife",km:"Recife",planos:["Confirmar plano por telefone"],tel:"(81) 3048-4444"},
-{n:"Clínica de Fisioterapia para a Pessoa Idosa — Olinda",tipo:"Fisioterapia",b:"R. Maria Ramos, 1251, Olinda",km:"Olinda",planos:["Confirmar plano por telefone"],tel:"(81) 99689-1756"},
 {n:"Hospital Esperança Olinda — Patteo",tipo:"Cardiologista",b:"R. Carmelita Muniz de Araújo, 225, Casa Caiada, Olinda",km:"Olinda",planos:["Confirmar plano por telefone"],tel:"3003-3230"},
 {n:"Hospital Esperança Olinda — Patteo",tipo:"Neurologista",b:"R. Carmelita Muniz de Araújo, 225, Casa Caiada, Olinda",km:"Olinda",planos:["Confirmar plano por telefone"],tel:"3003-3230"},
 {n:"Hospital Esperança Olinda — Patteo",tipo:"Clínico geral",b:"R. Carmelita Muniz de Araújo, 225, Casa Caiada, Olinda",km:"Olinda",planos:["Confirmar plano por telefone"],tel:"3003-3230"},
 {n:"Prevencor Cardiologia — Olinda",tipo:"Cardiologista",b:"Av. Dr. José Augusto Moreira, 647, Casa Caiada, Olinda",km:"Olinda",planos:["Confirmar plano por telefone"],tel:"(81) 2137-6500"},
 {n:"AJR Cardio — Olinda",tipo:"Cardiologista",b:"Av. Gov. Carlos de Lima Cavalcanti, 3995, Casa Caiada, Olinda",km:"Olinda",planos:["Confirmar plano por telefone"],tel:"(81) 9903-8888"},
 {n:"INP Instituto Neuropsi — Olinda",tipo:"Neurologista",b:"R. Francisco Ambrósio de Barros Leite, 131, Bairro Novo, Olinda",km:"Olinda",planos:["Confirmar plano por telefone"],tel:"(81) 9661-2336"},
-{n:"Hapclínica Olinda",tipo:"Clínico geral",b:"Av. Pres. Getúlio Vargas, 514, Bairro Novo, Olinda",km:"Olinda",planos:["Confirmar plano por telefone"],tel:"4002-3633"},
-{n:"Clínica da Pessoa Idosa — Olinda",tipo:"Nutricionista",b:"Av. Presidente Kennedy, 3533, Peixinhos, Olinda",km:"Olinda",planos:["Confirmar plano por telefone"],tel:""},
-{n:"Clínica da Pessoa Idosa — Olinda",tipo:"Fisioterapia",b:"Av. Presidente Kennedy, 3533, Peixinhos, Olinda",km:"Olinda",planos:["Confirmar plano por telefone"],tel:""},
-{n:"Clínica da Pessoa Idosa — Olinda",tipo:"Exames / laboratório",b:"Av. Presidente Kennedy, 3533, Peixinhos, Olinda",km:"Olinda",planos:["Confirmar plano por telefone"],tel:""},
-{n:"Clínica da Pessoa Idosa — Olinda",tipo:"Clínico geral",b:"Av. Presidente Kennedy, 3533, Peixinhos, Olinda",km:"Olinda",planos:["Confirmar plano por telefone"],tel:""},
-{n:"Policlínica da Mulher Peixinhos — Olinda",tipo:"Nutricionista",b:"Av. Pres. Kennedy, 3433, Peixinhos, Olinda",km:"Olinda",planos:["Confirmar plano por telefone"],tel:""},
-{n:"Policlínica da Mulher Peixinhos — Olinda",tipo:"Cardiologista",b:"Av. Pres. Kennedy, 3433, Peixinhos, Olinda",km:"Olinda",planos:["Confirmar plano por telefone"],tel:""},
-{n:"Policlínica da Mulher Peixinhos — Olinda",tipo:"Clínico geral",b:"Av. Pres. Kennedy, 3433, Peixinhos, Olinda",km:"Olinda",planos:["Confirmar plano por telefone"],tel:""},
-{n:"UPA Olinda",tipo:"Ortopedista",b:"Av. Joaquim Nabuco, Tabajara, Olinda",km:"Olinda",planos:["Confirmar plano por telefone"],tel:""},
-{n:"UPA Olinda",tipo:"Dentista",b:"Av. Joaquim Nabuco, Tabajara, Olinda",km:"Olinda",planos:["Confirmar plano por telefone"],tel:""},
+{n:"Hapclínica Olinda",tipo:"Clínico geral",b:"Av. Pres. Getúlio Vargas, 514, Bairro Novo, Olinda",km:"Olinda",planos:["Hapvida"],tel:"4002-3633"},
 {n:"Clínica Ortopédica do Recife",tipo:"Ortopedista",b:"R. José de Alencar, 871, Recife",km:"Recife",planos:["Confirmar plano por telefone"],tel:"(81) 98759-0021"},
 {n:"MedClin Consultórios Recife",tipo:"Clínico geral",b:"R. das Creoulas, 300, Recife",km:"Recife",planos:["Confirmar plano por telefone"],tel:"(81) 3314-0749"},
 {n:"Nutricionista Janayna Gonçalves",tipo:"Nutricionista",b:"R. Bruno Veloso, 603, Boa Viagem, Recife",km:"Recife",planos:["Confirmar plano por telefone"],tel:"(81) 98368-9376"},
@@ -105,17 +97,36 @@ var EXEMPLOS=[
 {n:"Clínica Odontológica Arte do Sorriso",tipo:"Dentista",b:"Av. Dantas Barreto, 512, Recife",km:"Recife",planos:["Confirmar plano por telefone"],tel:"(81) 99248-8538"},
 {n:"Odontologia Clínica e Ortodontia",tipo:"Dentista",b:"R. Aluízio de Azevedo, 200, Recife",km:"Recife",planos:["Confirmar plano por telefone"],tel:"(81) 3223-1581"},
 {n:"Clínica Odontológica Santeliê",tipo:"Dentista",b:"R. Comendador Bento Águiar, 114, Recife",km:"Recife",planos:["Confirmar plano por telefone"],tel:"(81) 98842-1313"},
-{n:"Ortocentro — Dr. Romero Nery",tipo:"Ortopedista",b:"R. Djalma Farias, 265, Recife",km:"Recife",planos:["Confirmar plano por telefone"],tel:"(81) 3241-5836"}
+{n:"Ortocentro — Dr. Romero Nery",tipo:"Ortopedista",b:"R. Djalma Farias, 265, Recife",km:"Recife",planos:["Confirmar plano por telefone"],tel:"(81) 3241-5836"},
+{n:"Dra. Cibele Ferreira — Nutricionista",tipo:"Nutricionista",b:"Av. Dr. José Augusto Moreira, 525, Casa Caiada, Olinda",km:"Olinda",planos:["Confirmar plano por telefone"],tel:"(81) 99627-8958"},
+{n:"Clifor — Ortopedia e Reabilitação",tipo:"Ortopedista",b:"Praça Doze de Março, 36, Bairro Novo, Olinda",km:"Olinda",planos:["Confirmar plano por telefone"],tel:"(81) 3429-6165"},
+{n:"Clifor — Ortopedia e Reabilitação",tipo:"Fisioterapia",b:"Praça Doze de Março, 36, Bairro Novo, Olinda",km:"Olinda",planos:["Confirmar plano por telefone"],tel:"(81) 3429-6165"},
+{n:"Fisiolinda — Clínica de Fisioterapia",tipo:"Fisioterapia",b:"R. Cleto Campelo, 10, Bairro Novo, Olinda",km:"Olinda",planos:["Confirmar plano por telefone"],tel:"(81) 3429-4287"},
+{n:"Laboratório Marcelo Magalhães — Olinda",tipo:"Exames / laboratório",b:"Av. Pres. Getúlio Vargas, 1735, Bairro Novo, Olinda",km:"Olinda",planos:["Confirmar plano por telefone"],tel:"(81) 4004-7686"},
+{n:"Cerpe — Olinda Casa Caiada",tipo:"Exames / laboratório",b:"Av. Gov. Carlos de Lima Cavalcanti, 2249, Casa Caiada, Olinda",km:"Olinda",planos:["Confirmar plano por telefone"],tel:"(81) 3416-9922"},
+{n:"Cerpe — Casa Forte",tipo:"Exames / laboratório",b:"Av. Dezessete de Agosto, 941, Casa Forte, Recife",km:"Recife",planos:["Confirmar plano por telefone"],tel:"(81) 3416-9922"},
+{n:"Laboratório Marcelo Magalhães — Recife",tipo:"Exames / laboratório",b:"R. do Futuro, 959, Recife",km:"Recife",planos:["Confirmar plano por telefone"],tel:"(81) 4004-7686"},
+{n:"Clínica Médica São Bento",tipo:"Clínico geral",b:"Av. Gov. Carlos de Lima Cavalcanti, 1704, Casa Caiada, Olinda",km:"Olinda",planos:["Confirmar plano por telefone"],tel:"(81) 3491-1415"},
+{n:"Espaço Med Popular",tipo:"Clínico geral",b:"Av. Pres. Getúlio Vargas, 999, Bairro Novo, Olinda",km:"Olinda",planos:["Confirmar plano por telefone"],tel:"(81) 3197-2674"},
+{n:"Dra. Anna Paula Paranhos — Neurologia",tipo:"Neurologista",b:"Av. República do Líbano, 251, Recife",km:"Recife",planos:["Confirmar plano por telefone"],tel:"(81) 3071-8070"},
+{n:"Clínica Neurológica Paulo Brito",tipo:"Neurologista",b:"R. Ana Angélica, 63, Recife",km:"Recife",planos:["Confirmar plano por telefone"],tel:"(81) 3421-4166"}
 ];
+function cidadeDe(i){return i.b.includes("Olinda")?"Olinda":"Recife"}
+function destino(i){return i.b+(i.b.includes("Olinda")?", PE":(i.b.endsWith("Recife")?", PE":", Recife, PE"))}
 function mostrar(itens){
  document.getElementById("lista").innerHTML=itens.length?itens.map(function(i){
-  return '<div class="item"><h3>'+i.n+'</h3><div class="perto">📍 '+i.b+' · '+i.km+'</div><div>☎️ '+i.tel+'</div><div><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(i.b+', Recife, PE')+'">🧭 Como chegar (GPS)</a></div>'+i.planos.map(function(p){return '<span class="tag">'+p+'</span>'}).join("")+'</div>'}).join("")
-  :'<div class="item">Nenhum exemplo com esse plano ainda. Na versão de verdade, a gente cadastra as clínicas reais.</div>';
+  return '<div class="item"><h3>'+i.n+'</h3><div class="perto">📍 '+i.b+'</div><span class="tag">🏙️ '+cidadeDe(i)+'</span>'+(i.tel?'<div>☎️ <a href="tel:+55'+i.tel.replace(/\D/g,"")+'">'+i.tel+'</a></div>':'<div>☎️ Telefone a confirmar</div>')+'<div><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(destino(i))+'">🧭 Como chegar (GPS)</a></div>'+i.planos.map(function(p){return '<span class="tag">'+p+'</span>'}).join("")+'</div>'}).join("")
+  :'<div class="item">Nenhum lugar com esse plano ainda nessa lista. Tenta outra cidade ou outro tipo.</div>';
 }
 function buscar(){
- var plano=document.getElementById("plano").value,tipo=document.getElementById("tipo").value,bairro=document.getElementById("bairro").value;
- document.getElementById("titulo").textContent=tipo+" que aceita "+plano+" perto de "+bairro;
- mostrar(EXEMPLOS.filter(function(i){return i.tipo===tipo&&(i.planos.includes(plano)||i.planos[0].startsWith("Confirmar")||i.planos[0].startsWith("Clínica"))}));
+ var plano=document.getElementById("plano").value,tipo=document.getElementById("tipo").value,bairro=document.getElementById("bairro").value,cidade=document.getElementById("cidade").value;
+ var querOlinda=/olinda/i.test(bairro);
+ var itens=EXEMPLOS.filter(function(i){return i.tipo===tipo&&(i.planos.includes(plano)||i.planos[0].startsWith("Confirmar")||i.planos[0].startsWith("Clínica"))&&(cidade==="Recife e Olinda"||cidadeDe(i)===cidade.replace("Só ",""))});
+ itens.sort(function(a,b){return (cidadeDe(a)===(querOlinda?"Olinda":"Recife")?0:1)-(cidadeDe(b)===(querOlinda?"Olinda":"Recife")?0:1)});
+ var rec=itens.filter(function(i){return cidadeDe(i)==="Recife"}).length,oli=itens.length-rec;
+ document.getElementById("titulo").textContent=tipo+" perto de "+bairro;
+ document.getElementById("resumo").textContent=itens.length+" lugares: "+rec+" em Recife · "+oli+" em Olinda"+(querOlinda?" — Olinda primeiro":" — Recife primeiro");
+ mostrar(itens);
 }
-mostrar(EXEMPLOS);
+buscar();
 </script></body></html>
