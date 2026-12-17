@@ -33,7 +33,7 @@ footer{padding:24px;text-align:center;color:#5b6b66}
 <h2 id="titulo">Lugares perto do Ipsep</h2>
 <div class="card"><h3>🗺️ Mapa da região</h3><iframe title="Mapa do Ipsep" src="https://www.google.com/maps?q=Ipsep,+Recife,+PE&output=embed" style="width:100%;height:320px;border:0;border-radius:12px" loading="lazy"></iframe><p>Toque no mapa pra ampliar e ver as ruas.</p></div>
 <div class="grid" id="lista"></div>
-<div class="card aviso">Clínicas reais de Recife. Onde está “confirmar plano por telefone”, ligue antes pra confirmar se aceita o seu plano.</div>
+<div class="card aviso">Clínicas reais de Recife e Olinda. Onde está “confirmar plano por telefone”, ligue antes pra confirmar se aceita o seu plano.</div>
 <div class="card"><h3>Como vai funcionar</h3><p>Você escolhe o plano e o tipo de consulta. O site mostra as clínicas mais próximas que aceitam aquele plano, com endereço, telefone e como chegar.</p></div>
 </div>
 <footer>Onde Atende? · feito pra quem tem plano e não acha onde usar</footer>
@@ -65,8 +65,8 @@ var EXEMPLOS=[
 {n:"Consultório de Cardiologia",tipo:"Cardiologista",b:"R. Des. Luís Salazar, 116, Recife",km:"Recife",planos:["Confirmar plano por telefone"],tel:"(81) 98980-0057"},
 {n:"Clínica Cardiológica Luiz Eduardo Magalhães",tipo:"Cardiologista",b:"Praça Miguel de Cervantes, 97, Recife",km:"Recife",planos:["Confirmar plano por telefone"],tel:"(81) 3033-0382"},
 {n:"Clínica Ínsula — Clínico e Geriatria",tipo:"Clínico geral",b:"R. Cardeal Arcoverde, 260, Recife",km:"Recife",planos:["Confirmar plano por telefone"],tel:"(81) 99125-6105"},
-{n:"Clínica Edgard Pessoa de Melo Junior",tipo:"Clínico geral",b:"R. Sant'Anna, 267, Recife",km:"Recife",planos:["Confirmar plano por telefone"],tel:"(81) 3048-4444"}
-
+{n:"Clínica Edgard Pessoa de Melo Junior",tipo:"Clínico geral",b:"R. Sant'Anna, 267, Recife",km:"Recife",planos:["Confirmar plano por telefone"],tel:"(81) 3048-4444"},
+{n:"Clínica de Fisioterapia para a Pessoa Idosa — Olinda",tipo:"Fisioterapia",b:"R. Maria Ramos, 1251, Olinda",km:"Olinda",planos:["Confirmar plano por telefone"],tel:"(81) 99689-1756"}
 ];
 function mostrar(itens){
  document.getElementById("lista").innerHTML=itens.length?itens.map(function(i){
