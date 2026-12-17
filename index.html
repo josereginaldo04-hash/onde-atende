@@ -23,7 +23,7 @@ footer{padding:24px;text-align:center;color:#5b6b66}
 <div class="wrap">
 <div class="card">
 <label>1. Qual é o seu plano de saúde?</label>
-<select id="plano"><option>Unimed</option><option>Hapvida</option><option>Amil</option><option>Bradesco Saúde</option><option>SulAmérica</option><option>Golden Cross</option><option>Outro</option></select>
+<select id="plano"><option>Unimed</option><option>Hapvida</option><option>Amil</option><option>Bradesco Saúde</option><option>SulAmérica</option><option>Outro</option></select>
 <label>2. O que você procura?</label>
 <select id="tipo"><option>Fisioterapia</option><option>Nutricionista</option><option>Clínico geral</option><option>Neurologista</option><option>Cardiologista</option><option>Ortopedista</option><option>Dentista</option><option>Exames / laboratório</option></select>
 <label>3. Seu bairro</label>
@@ -113,7 +113,15 @@ var EXEMPLOS=[
 {n:"Hapvida Fisioterapia Olinda",tipo:"Fisioterapia",b:"Av. Pres. Getúlio Vargas, 481, Bairro Novo, Olinda",cidade:"Olinda",planos:["Hapvida"],tel:"4002-3633"},
 {n:"Hapvida Clínica Bairro Novo II",tipo:"Nutricionista",b:"Av. Pres. Getúlio Vargas, 1803, Bairro Novo, Olinda",cidade:"Olinda",planos:["Hapvida"],tel:"4002-3633"},
 {n:"Hapvida Clínica Bairro Novo II",tipo:"Fisioterapia",b:"Av. Pres. Getúlio Vargas, 1803, Bairro Novo, Olinda",cidade:"Olinda",planos:["Hapvida"],tel:"4002-3633"}
-
+,
+{n:"Centro Médico Unimed Recife",tipo:"Clínico geral",b:"R. Paissandu, 368, Boa Vista, Recife",cidade:"Recife",planos:["Unimed"],tel:"(81) 3198-2900"},
+{n:"Centro Médico Unimed Recife",tipo:"Cardiologista",b:"R. Paissandu, 368, Boa Vista, Recife",cidade:"Recife",planos:["Unimed"],tel:"(81) 3198-2900"},
+{n:"LabUni Max Day — Unimed",tipo:"Exames / laboratório",b:"Av. República do Líbano, 251, Pina, Recife",cidade:"Recife",planos:["Unimed"],tel:"(81) 3320-7848"},
+{n:"Meu Doutor Novamed Recife",tipo:"Nutricionista",b:"Av. República do Líbano, 251, Pina, Recife",cidade:"Recife",planos:["Bradesco Saúde"],tel:""},
+{n:"Meu Doutor Novamed Recife",tipo:"Cardiologista",b:"Av. República do Líbano, 251, Pina, Recife",cidade:"Recife",planos:["Bradesco Saúde"],tel:""},
+{n:"Meu Doutor Novamed Recife",tipo:"Neurologista",b:"Av. República do Líbano, 251, Pina, Recife",cidade:"Recife",planos:["Bradesco Saúde"],tel:""},
+{n:"Meu Doutor Novamed Recife",tipo:"Ortopedista",b:"Av. República do Líbano, 251, Pina, Recife",cidade:"Recife",planos:["Bradesco Saúde"],tel:""},
+{n:"Meu Doutor Novamed Recife",tipo:"Clínico geral",b:"Av. República do Líbano, 251, Pina, Recife",cidade:"Recife",planos:["Bradesco Saúde"],tel:""}
 ];
 function cidadeDe(i){return i.b.includes("Olinda")?"Olinda":"Recife"}
 function destino(i){return i.b+(i.b.includes("Olinda")?", PE":(i.b.endsWith("Recife")?", PE":", Recife, PE"))}
