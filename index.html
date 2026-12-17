@@ -33,16 +33,20 @@ footer{padding:24px;text-align:center;color:#5b6b66}
 <h2 id="titulo">Lugares perto do Ipsep</h2>
 <div class="card"><h3>🗺️ Mapa da região</h3><iframe title="Mapa do Ipsep" src="https://www.google.com/maps?q=Ipsep,+Recife,+PE&output=embed" style="width:100%;height:320px;border:0;border-radius:12px" loading="lazy"></iframe><p>Toque no mapa pra ampliar e ver as ruas.</p></div>
 <div class="grid" id="lista"></div>
-<div class="card aviso">⚠️ Modelo de teste: os lugares abaixo são exemplos pra você ver como vai ficar. Na versão de verdade, cada clínica entra com endereço, telefone e planos confirmados — sem inventar.</div>
+<div class="card aviso">Clínicas reais de Recife. Onde está “confirmar plano por telefone”, ligue antes pra confirmar se aceita o seu plano.</div>
 <div class="card"><h3>Como vai funcionar</h3><p>Você escolhe o plano e o tipo de consulta. O site mostra as clínicas mais próximas que aceitam aquele plano, com endereço, telefone e como chegar.</p></div>
 </div>
 <footer>Onde Atende? · feito pra quem tem plano e não acha onde usar</footer>
 <script>
 var EXEMPLOS=[
-{n:"Clínica de Fisioterapia (exemplo)",b:"Ipsep",km:"0,8 km",planos:["Unimed","Hapvida"],tel:"(81) 3000-0000"},
-{n:"Centro de Reabilitação (exemplo)",b:"Imbiribeira",km:"1,5 km",planos:["Unimed","Amil"],tel:"(81) 3000-0000"},
-{n:"Nutricionista (exemplo)",b:"Boa Viagem",km:"3,2 km",planos:["Hapvida","Bradesco Saúde"],tel:"(81) 3000-0000"},
-{n:"Clínica Médica (exemplo)",b:"Afogados",km:"2,7 km",planos:["Unimed","SulAmérica"],tel:"(81) 3000-0000"}
+{n:"Fisiozen — Fisioterapia, RPG e Acupuntura",tipo:"Fisioterapia",b:"Av. Visc. de Jequitinhonha, 209, Boa Viagem",km:"Boa Viagem",planos:["Bradesco Saúde","SulAmérica","Amil"],tel:"(81) 98256-3039"},
+{n:"Clínica de Fisioterapia e RPG Boa Viagem",tipo:"Fisioterapia",b:"R. Dr. Luiz Inácio Pessoa de Melo, 390, Boa Viagem",km:"Boa Viagem",planos:["Confirmar plano por telefone"],tel:"(81) 99358-8849"},
+{n:"Clínica Movemente Fisioterapia",tipo:"Fisioterapia",b:"R. Ernesto de Paula Santos, 187, Boa Viagem",km:"Boa Viagem",planos:["Confirmar plano por telefone"],tel:"(81) 3097-5066"},
+{n:"Fisioterapia e Reabilitação Fábio Pontes",tipo:"Fisioterapia",b:"Av. Visc. de Jequitinhonha, 1144, Boa Viagem",km:"Boa Viagem",planos:["Confirmar plano por telefone"],tel:"(81) 3032-1366"},
+{n:"Clínica Fisio Mucarbel",tipo:"Fisioterapia",b:"R. Setúbal, 777, Boa Viagem",km:"Boa Viagem",planos:["Confirmar plano por telefone"],tel:"(81) 98606-9554"},
+{n:"Clínica Fisio e Pilates",tipo:"Fisioterapia",b:"R. Antônio Falcão, 220, Boa Viagem",km:"Boa Viagem",planos:["Confirmar plano por telefone"],tel:"(81) 3325-2729"},
+{n:"Clínica de Fisioterapia FPS",tipo:"Fisioterapia",b:"Av. Mal. Mascarenhas de Morais, 4861, Imbiribeira",km:"Imbiribeira",planos:["Clínica-escola — confirmar"],tel:""},
+{n:"Mozione Clínica — Fisioterapia e Pilates",tipo:"Fisioterapia",b:"R. Aldemar da Costa Almeida, 131, Boa Viagem",km:"Boa Viagem",planos:["Confirmar plano por telefone"],tel:"(81) 98514-3499"}
 ];
 function mostrar(itens){
  document.getElementById("lista").innerHTML=itens.length?itens.map(function(i){
@@ -52,7 +56,7 @@ function mostrar(itens){
 function buscar(){
  var plano=document.getElementById("plano").value,tipo=document.getElementById("tipo").value,bairro=document.getElementById("bairro").value;
  document.getElementById("titulo").textContent=tipo+" que aceita "+plano+" perto de "+bairro;
- mostrar(EXEMPLOS.filter(function(i){return i.planos.includes(plano)}));
+ mostrar(EXEMPLOS.filter(function(i){return i.tipo===tipo&&(i.planos.includes(plano)||i.planos[0].startsWith("Confirmar")||i.planos[0].startsWith("Clínica"))}));
 }
 mostrar(EXEMPLOS);
 </script></body></html>
