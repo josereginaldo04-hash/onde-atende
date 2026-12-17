@@ -1,0 +1,57 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Onde Atende? — ache clínica perto que aceita seu plano</title>
+<meta name="theme-color" content="#0f4c5c">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#eef6f5;color:#12212b;font-size:18px}
+header{background:linear-gradient(135deg,#0f4c5c,#178a7a);color:#fff;padding:36px 18px 26px;text-align:center}
+header h1{margin:0;font-size:34px}header p{margin:8px 0 0;font-size:18px}
+.wrap{max-width:900px;margin:0 auto;padding:18px}
+.card{background:#fff;border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+label{font-weight:800;display:block;margin:14px 0 6px}
+select,input{width:100%;padding:16px;border:1px solid #cbd5d1;border-radius:12px;font-size:18px;background:#fff}
+button{width:100%;background:#0f766e;color:#fff;border:0;border-radius:14px;padding:18px;font-size:20px;font-weight:800;cursor:pointer;margin-top:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.item{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.item h3{margin:0 0 4px;font-size:19px}
+.perto{color:#0f766e;font-weight:800}
+.tag{display:inline-block;background:#dcfce7;color:#166534;border-radius:999px;padding:3px 10px;font-size:14px;font-weight:800;margin:4px 4px 0 0}
+.aviso{background:#fff7ed;border:1px solid #fed7aa}
+footer{padding:24px;text-align:center;color:#5b6b66}
+</style></head><body>
+<header><h1>🩺 Onde Atende?</h1><p>Ache perto de casa quem aceita o seu plano de saúde</p></header>
+<div class="wrap">
+<div class="card">
+<label>1. Qual é o seu plano de saúde?</label>
+<select id="plano"><option>Unimed</option><option>Hapvida</option><option>Amil</option><option>Bradesco Saúde</option><option>SulAmérica</option><option>Golden Cross</option><option>Outro</option></select>
+<label>2. O que você procura?</label>
+<select id="tipo"><option>Fisioterapia</option><option>Nutricionista</option><option>Clínico geral</option><option>Neurologista</option><option>Cardiologista</option><option>Ortopedista</option><option>Dentista</option><option>Exames / laboratório</option></select>
+<label>3. Seu bairro</label>
+<input id="bairro" value="Ipsep, Recife" placeholder="Ex.: Ipsep, Recife">
+<button onclick="buscar()">🔎 Procurar perto de mim</button>
+</div>
+<h2 id="titulo">Lugares perto do Ipsep</h2>
+<div class="grid" id="lista"></div>
+<div class="card aviso">⚠️ Modelo de teste: os lugares abaixo são exemplos pra você ver como vai ficar. Na versão de verdade, cada clínica entra com endereço, telefone e planos confirmados — sem inventar.</div>
+<div class="card"><h3>Como vai funcionar</h3><p>Você escolhe o plano e o tipo de consulta. O site mostra as clínicas mais próximas que aceitam aquele plano, com endereço, telefone e como chegar.</p></div>
+</div>
+<footer>Onde Atende? · feito pra quem tem plano e não acha onde usar</footer>
+<script>
+var EXEMPLOS=[
+{n:"Clínica de Fisioterapia (exemplo)",b:"Ipsep",km:"0,8 km",planos:["Unimed","Hapvida"],tel:"(81) 3000-0000"},
+{n:"Centro de Reabilitação (exemplo)",b:"Imbiribeira",km:"1,5 km",planos:["Unimed","Amil"],tel:"(81) 3000-0000"},
+{n:"Nutricionista (exemplo)",b:"Boa Viagem",km:"3,2 km",planos:["Hapvida","Bradesco Saúde"],tel:"(81) 3000-0000"},
+{n:"Clínica Médica (exemplo)",b:"Afogados",km:"2,7 km",planos:["Unimed","SulAmérica"],tel:"(81) 3000-0000"}
+];
+function mostrar(itens){
+ document.getElementById("lista").innerHTML=itens.length?itens.map(function(i){
+  return '<div class="item"><h3>'+i.n+'</h3><div class="perto">📍 '+i.b+' · '+i.km+'</div><div>☎️ '+i.tel+'</div>'+i.planos.map(function(p){return '<span class="tag">'+p+'</span>'}).join("")+'</div>'}).join("")
+  :'<div class="item">Nenhum exemplo com esse plano ainda. Na versão de verdade, a gente cadastra as clínicas reais.</div>';
+}
+function buscar(){
+ var plano=document.getElementById("plano").value,tipo=document.getElementById("tipo").value,bairro=document.getElementById("bairro").value;
+ document.getElementById("titulo").textContent=tipo+" que aceita "+plano+" perto de "+bairro;
+ mostrar(EXEMPLOS.filter(function(i){return i.planos.includes(plano)}));
+}
+mostrar(EXEMPLOS);
+</script></body></html>
