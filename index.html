@@ -36,7 +36,7 @@ footer{padding:24px;text-align:center;color:#5b6b66}
 <div class="card"><h3>🗺️ Mapa da região</h3><iframe title="Mapa do Ipsep" src="https://www.google.com/maps?q=Ipsep,+Recife,+PE&output=embed" style="width:100%;height:320px;border:0;border-radius:12px" loading="lazy"></iframe><p>Toque no mapa pra ampliar e ver as ruas.</p></div>
 <div class="grid" id="lista"></div>
 <div class="card aviso">Só aparece clínica com plano confirmado. Se a lista ficar curta, é porque ainda estamos confirmando plano por plano — melhor poucos certos do que muitos errados. Ligue antes pra confirmar categoria do seu plano.</div>
-<div class="card"><h3>Como vai funcionar</h3><p>Você escolhe o plano e o tipo de consulta. O site mostra as clínicas mais próximas que aceitam aquele plano, com endereço, telefone e como chegar.</p></div>
+<div class="card"><h3>📤 Achou útil? Manda pra alguém</h3><p>Muita gente tem plano e não acha onde usar. Compartilha no WhatsApp:</p><a href="https://wa.me/?text=Onde%20Atende%3F%20Escolha%20seu%20plano%20e%20ache%20cl%C3%ADnica%20perto%20em%20Recife%20e%20Olinda%20que%20aceita%20seu%20plano%3A%20https%3A%2F%2Fonde-atende.onrender.com" target="_blank" rel="noopener" style="display:block;text-align:center;background:#128c4a;color:#fff;padding:16px;border-radius:14px;font-size:20px;font-weight:800;text-decoration:none">💬 Compartilhar no WhatsApp</a><p style="color:#5b6b66">Atualizado em 18/12/2026 · Recife e Olinda · só clínica com plano confirmado</p></div>
 </div>
 <footer>Onde Atende? · feito pra quem tem plano e não acha onde usar</footer>
 <script>
@@ -178,8 +178,9 @@ function destino(i){return i.b+(i.b.includes("Olinda")?", PE":(i.b.endsWith("Rec
 function mostrar(itens){
  document.getElementById("lista").innerHTML=itens.length?itens.map(function(i){
   return '<div class="item"><h3>'+i.n+'</h3><div class="perto">📍 '+i.b+'</div><span class="tag">🏙️ '+cidadeDe(i)+'</span>'+(i.tel?'<div>☎️ <a href="tel:+55'+i.tel.replace(/\D/g,"")+'">'+i.tel+'</a></div>':'<div>☎️ Telefone a confirmar</div>')+'<div><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(destino(i))+'">🧭 Ver rota no mapa</a></div>'+i.planos.map(function(p){return '<span class="tag">'+p+'</span>'}).join("")+'<iframe style="width:100%;height:220px;border:0;border-radius:12px;margin-top:8px" loading="lazy" src="https://maps.google.com/maps?saddr=Ipsep,+Recife&daddr='+encodeURIComponent(destino(i))+'&output=embed"></iframe></div>'}).join("")
-  :'<div class="item">Ainda não achamos lugar confirmado desse plano nesse tipo em Recife/Olinda. Não vamos inventar: confirma na central do teu plano. Dentista, em vários planos, é plano separado (odonto).</div>';
+  :'<div class="item"><h3>Ainda sem lugar confirmado aqui</h3><p>Não achamos, nas fontes oficiais, lugar confirmado desse plano nesse tipo em Recife/Olinda — e não vamos inventar. Dentista, em vários planos, é plano separado (odonto).</p><p><strong>Confirma direto na central do teu plano:</strong></p>'+centralDoPlano()+'</div>';
 }
+function centralDoPlano(){var plano=document.getElementById("plano").value;var c={"Hapvida":["4002-3633","Central Hapvida (agendamento)"],"Unimed":["(81) 3413-8400","Call Center Unimed Recife 24h"],"Amil":["3004-1000","Central Amil (capitais)"],"SulAmérica":["4004-5900","Central SulAmérica Saúde"]}[plano];return c?'<p>☎️ <a href="tel:+55'+c[0].replace(/\D/g,"")+'"><strong>'+c[0]+'</strong></a> — '+c[1]+'</p>':'<p>☎️ Liga pra central do teu plano ou olha o guia médico no aplicativo dele.</p>'}
 function buscar(){
  var plano=document.getElementById("plano").value,tipo=document.getElementById("tipo").value,bairro=document.getElementById("bairro").value,cidade=document.getElementById("cidade").value;
  var querOlinda=/olinda/i.test(bairro);
@@ -190,5 +191,5 @@ function buscar(){
  document.getElementById("resumo").textContent=(itens.length===1?"1 lugar: ":itens.length+" lugares: ")+rec+" em Recife · "+oli+" em Olinda"+(querOlinda?" — Olinda primeiro":" — Recife primeiro");
  mostrar(itens);
 }
-buscar();
+["plano","tipo","cidade"].forEach(function(id){document.getElementById(id).addEventListener("change",buscar)});buscar();
 </script><div style="text-align:center;padding:16px"><button onclick="instalarAndroid()" style="padding:14px 20px;border-radius:12px;border:0;background:#0f4c5c;color:#fff;font-size:18px;margin:4px">📲 Baixar no Android</button><button onclick="alert('No iPhone: abra no Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.')" style="padding:14px 20px;border-radius:12px;border:0;background:#14532d;color:#fff;font-size:18px;margin:4px">🍎 Baixar no iPhone (iOS)</button></div><script>let deferred;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});function instalarAndroid(){if(deferred){deferred.prompt()}else{alert("No Android: abra no Chrome, toque nos três pontinhos e em Instalar aplicativo / Adicionar à tela inicial.")}}if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}</script></body></html>
