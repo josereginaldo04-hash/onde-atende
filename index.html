@@ -18,25 +18,25 @@ button{width:100%;background:#0f766e;color:#fff;border:0;border-radius:14px;padd
 .tag{display:inline-block;background:#dcfce7;color:#166534;border-radius:999px;padding:3px 10px;font-size:14px;font-weight:800;margin:4px 4px 0 0}
 .aviso{background:#fff7ed;border:1px solid #fed7aa}
 footer{padding:24px;text-align:center;color:#5b6b66}
-</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0f4c5c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"></head><body><div style="background:#e6f4f1;border-radius:12px;padding:12px 16px;margin:12px auto;max-width:900px;font-size:18px">👉 Escolha seu plano, o que procura e seu bairro. Só aparece clínica que aceita seu plano.</div>
+</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0f4c5c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"></head><body><div style="background:#e6f4f1;border-radius:12px;padding:12px 16px;margin:12px auto;max-width:900px;font-size:18px">👉 Escolha a cidade, o bairro, seu plano e o que procura. Só aparece clínica que aceita seu plano.</div>
 <header><h1>🩺 Onde Atende?</h1><p>Ache perto de casa quem aceita o seu plano de saúde</p></header>
 <div class="wrap">
 <div class="card">
-<label>1. Qual é o seu plano de saúde?</label>
+<label>1. Qual é a cidade?</label>
+<select id="cidade"><option>Recife</option><option>Olinda</option><option>Jaboatão dos Guararapes</option><option>Paulista</option><option>Camaragibe</option></select>
+<label>2. Qual é o bairro?</label>
+<select id="bairro"><option>Todos os bairros</option></select>
+<label>3. Qual é o seu plano de saúde?</label>
 <select id="plano"><option>Unimed</option><option>Hapvida</option><option>Amil</option><option>Bradesco Saúde</option><option>SulAmérica</option><option>Outro</option></select>
-<label>2. O que você procura?</label>
+<label>4. O que você procura?</label>
 <select id="tipo"><option>Fisioterapia</option><option>Nutricionista</option><option>Clínico geral</option><option>Neurologista</option><option>Cardiologista</option><option>Ortopedista</option><option>Dentista</option><option>Exames / laboratório</option></select>
-<label>3. Seu bairro</label>
-<input id="bairro" value="Ipsep, Recife" placeholder="Ex.: Ipsep, Recife">
-<label>4. Cidade</label>
-<select id="cidade"><option>Recife e Olinda</option><option>Só Recife</option><option>Só Olinda</option></select>
 <button onclick="buscar()">🔎 Procurar perto de mim</button>
 </div>
-<h2 id="titulo">Lugares perto do Ipsep</h2><p id="resumo"></p>
-<div class="card"><h3>🗺️ Mapa da região</h3><iframe title="Mapa do Ipsep" src="https://www.google.com/maps?q=Ipsep,+Recife,+PE&output=embed" style="width:100%;height:320px;border:0;border-radius:12px" loading="lazy"></iframe><p>Toque no mapa pra ampliar e ver as ruas.</p></div>
+<h2 id="titulo">Lugares em Recife</h2><p id="resumo"></p>
+<div class="card"><h3>🗺️ Mapa da região</h3><iframe id="mapa" title="Mapa da região escolhida" src="https://www.google.com/maps?q=Recife,+PE&output=embed" style="width:100%;height:320px;border:0;border-radius:12px" loading="lazy"></iframe><p>Toque no mapa pra ampliar e ver as ruas.</p></div>
 <div class="grid" id="lista"></div>
 <div class="card aviso">Só aparece clínica com plano confirmado. Se a lista ficar curta, é porque ainda estamos confirmando plano por plano — melhor poucos certos do que muitos errados. Ligue antes pra confirmar categoria do seu plano.</div>
-<div class="card"><h3>📤 Achou útil? Manda pra alguém</h3><p>Muita gente tem plano e não acha onde usar. Compartilha no WhatsApp:</p><a href="https://wa.me/?text=Onde%20Atende%3F%20Escolha%20seu%20plano%20e%20ache%20cl%C3%ADnica%20perto%20em%20Recife%20e%20Olinda%20que%20aceita%20seu%20plano%3A%20https%3A%2F%2Fonde-atende.onrender.com" target="_blank" rel="noopener" style="display:block;text-align:center;background:#128c4a;color:#fff;padding:16px;border-radius:14px;font-size:20px;font-weight:800;text-decoration:none">💬 Compartilhar no WhatsApp</a><p style="color:#5b6b66">Atualizado em 18/12/2026 · Recife e Olinda · só clínica com plano confirmado</p></div>
+<div class="card"><h3>📤 Achou útil? Manda pra alguém</h3><p>Muita gente tem plano e não acha onde usar. Compartilha no WhatsApp:</p><a href="https://wa.me/?text=Onde%20Atende%3F%20Escolha%20seu%20plano%20e%20ache%20cl%C3%ADnica%20perto%20em%20Recife%2C%20Olinda%2C%20Jaboat%C3%A3o%2C%20Paulista%20e%20Camaragibe%20que%20aceita%20seu%20plano%3A%20https%3A%2F%2Fonde-atende.onrender.com" target="_blank" rel="noopener" style="display:block;text-align:center;background:#128c4a;color:#fff;padding:16px;border-radius:14px;font-size:20px;font-weight:800;text-decoration:none">💬 Compartilhar no WhatsApp</a><p style="color:#5b6b66">Atualizado em 18/12/2026 · Recife, Olinda, Jaboatão dos Guararapes, Paulista e Camaragibe · só clínica com plano confirmado</p></div>
 </div>
 <footer>Onde Atende? · feito pra quem tem plano e não acha onde usar</footer>
 <script>
@@ -141,8 +141,8 @@ var EXEMPLOS=[
 {n:"Hapclínica Boa Viagem",tipo:"Fisioterapia",b:"R. Dhalia, 95, Boa Viagem, Recife",cidade:"Recife",planos:["Hapvida"],tel:"4002-2870"},
 {n:"Hapclínica Boa Viagem",tipo:"Clínico geral",b:"R. Dhalia, 95, Boa Viagem, Recife",cidade:"Recife",planos:["Hapvida"],tel:"4002-2870"},
 {n:"Hapvida Clínica Espinheiro",tipo:"Clínico geral",b:"R. José Luís da Silveira Barros, 122, Espinheiro, Recife",cidade:"Recife",planos:["Hapvida"],tel:""},
-{n:"Hapvida Clínica Mário Domingues",tipo:"Clínico geral",b:"R. Mario Domingues, 152, Recife",cidade:"Recife",planos:["Hapvida"],tel:""},
-{n:"Hapvida Clínica Pedro da Hora",tipo:"Clínico geral",b:"R. da Hora, 366, Recife",cidade:"Recife",planos:["Hapvida"],tel:"4002-3633"},
+{n:"Hapvida Clínica Mário Domingues",tipo:"Clínico geral",b:"R. Mario Domingues, 152, Boa Vista, Recife",cidade:"Recife",bairro:"Boa Vista",planos:["Hapvida"],tel:""},
+{n:"Hapvida Clínica Pedro da Hora",tipo:"Clínico geral",b:"R. da Hora, 366, Espinheiro, Recife",cidade:"Recife",bairro:"Espinheiro",planos:["Hapvida"],tel:"4002-3633"},
 {n:"Hapclínica Barão de Itamaracá",tipo:"Neurologista",b:"Rua Barão de Itamaracá, 142, Espinheiro, Recife",cidade:"Recife",planos:["Hapvida"],tel:"(81) 3201-2750"},
 {n:"Hapclínica Barão de Itamaracá",tipo:"Ortopedista",b:"Rua Barão de Itamaracá, 142, Espinheiro, Recife",cidade:"Recife",planos:["Hapvida"],tel:"(81) 3201-2750"},
 {n:"Clínica Duarte Coelho (Hapvida)",tipo:"Ortopedista",b:"Av. Pres. Getúlio Vargas, 1351, Bairro Novo, Olinda",cidade:"Olinda",planos:["Hapvida"],tel:""},
@@ -150,7 +150,7 @@ var EXEMPLOS=[
 {n:"Medicina Preventiva Boa Vista (Hapvida)",tipo:"Nutricionista",b:"Av. Manoel Borba, 737, Boa Vista, Recife",cidade:"Recife",planos:["Hapvida"],tel:""},
 {n:"Clínica Alternativa",tipo:"Nutricionista",b:"Rua Henrique Dias, 675, Derby, Recife",cidade:"Recife",planos:["Hapvida"],tel:"(81) 99966-8256"},
 {n:"Consultório Ania Cristina — prótese dentária (confirmar)",tipo:"Dentista",b:"Rua do Riachuelo, 105, sala 316, Boa Vista, Recife",cidade:"Recife",planos:["Hapvida"],tel:""},
-{n:"Vida Imagem Zona Sul (Hapvida)",tipo:"Exames / laboratório",b:"Rua João Cardoso Aires, 647, Recife",cidade:"Recife",planos:["Hapvida"],tel:"(81) 3255-9010"},
+{n:"Vida Imagem Zona Sul (Hapvida)",tipo:"Exames / laboratório",b:"Rua João Cardoso Aires, 647, Boa Viagem, Recife",cidade:"Recife",bairro:"Boa Viagem",planos:["Hapvida"],tel:"(81) 3255-9010"},
 {n:"Hapvida Laboratório Vida e Imagem Agamenon Magalhães",tipo:"Exames / laboratório",b:"Av. Gov. Agamenon Magalhães, 107, Boa Vista, Recife",cidade:"Recife",planos:["Hapvida"],tel:"(81) 3198-4570"},
 {n:"Emergência 24h de Olinda — Unimed Recife",tipo:"Clínico geral",b:"Av. Governador Carlos de Lima Cavalcanti, 1475, Casa Caiada, Olinda",cidade:"Olinda",planos:["Unimed"],tel:"(81) 3301-5522"},
 {n:"Emergência 24h de Olinda — Unimed Recife",tipo:"Cardiologista",b:"Av. Governador Carlos de Lima Cavalcanti, 1475, Casa Caiada, Olinda",cidade:"Olinda",planos:["Unimed"],tel:"(81) 3301-5522"},
@@ -171,25 +171,79 @@ var EXEMPLOS=[
 {n:"Hospital SOS Mão e Ortopedia",tipo:"Ortopedista",b:"Rua Minas Gerais, 147, Ilha do Leite, Recife",cidade:"Recife",planos:["Bradesco Saúde"],tel:"(81) 3087-9595"},
 {n:"Dr. Dente (Bradesco Dental)",tipo:"Dentista",b:"Av. Visconde de Jequitinhonha, Boa Viagem, Recife",cidade:"Recife",planos:["Bradesco Saúde"],tel:"(81) 99229-4004"},
 {n:"Companhia do Sorriso (Amil Dental)",tipo:"Dentista",b:"Av. João de Barros, 750, Boa Vista, Recife",cidade:"Recife",planos:["Amil"],tel:"(81) 3011-8200"},
-{n:"A3 Odontologia Patteo (Amil Dental)",tipo:"Dentista",b:"Rua Carmelita Soares Muniz de Araújo, 225, Shopping Patteo, Casa Caiada, Olinda",cidade:"Olinda",planos:["Amil"],tel:"(81) 98404-0488"}
+{n:"A3 Odontologia Patteo (Amil Dental)",tipo:"Dentista",b:"Rua Carmelita Soares Muniz de Araújo, 225, Shopping Patteo, Casa Caiada, Olinda",cidade:"Olinda",planos:["Amil"],tel:"(81) 98404-0488"},
+{n:"Hospital Memorial Guararapes",tipo:"Nutricionista",b:"Av. Dr. Júlio Maranhão, 911, Prazeres, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Prazeres",planos:["Unimed","Amil","Bradesco Saúde","SulAmérica"],tel:"(81) 3461-5300"},
+{n:"Hospital Memorial Guararapes",tipo:"Clínico geral",b:"Av. Dr. Júlio Maranhão, 911, Prazeres, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Prazeres",planos:["Unimed","Amil","Bradesco Saúde","SulAmérica"],tel:"(81) 3461-5300"},
+{n:"Hospital Memorial Guararapes",tipo:"Neurologista",b:"Av. Dr. Júlio Maranhão, 911, Prazeres, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Prazeres",planos:["Unimed","Amil","Bradesco Saúde","SulAmérica"],tel:"(81) 3461-5300"},
+{n:"Hospital Memorial Guararapes",tipo:"Cardiologista",b:"Av. Dr. Júlio Maranhão, 911, Prazeres, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Prazeres",planos:["Unimed","Amil","Bradesco Saúde","SulAmérica"],tel:"(81) 3461-5300"},
+{n:"Hospital Memorial Guararapes",tipo:"Ortopedista",b:"Av. Dr. Júlio Maranhão, 911, Prazeres, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Prazeres",planos:["Unimed","Amil","Bradesco Saúde","SulAmérica"],tel:"(81) 3461-5300"},
+{n:"Hospital Memorial Guararapes",tipo:"Exames / laboratório",b:"Av. Dr. Júlio Maranhão, 911, Prazeres, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Prazeres",planos:["Bradesco Saúde"],tel:"(81) 3461-5300"},
+{n:"Humanitas Centro Médico",tipo:"Clínico geral",b:"Av. Bernardo Vieira de Melo, 2222, Piedade, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Piedade",planos:["Amil"],tel:"(81) 3080-0202"},
+{n:"Humanitas Centro Médico",tipo:"Neurologista",b:"Av. Bernardo Vieira de Melo, 2222, Piedade, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Piedade",planos:["Amil"],tel:"(81) 3080-0202"},
+{n:"Humanitas Centro Médico",tipo:"Cardiologista",b:"Av. Bernardo Vieira de Melo, 2222, Piedade, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Piedade",planos:["Amil"],tel:"(81) 3080-0202"},
+{n:"Humanitas Centro Médico",tipo:"Exames / laboratório",b:"Av. Bernardo Vieira de Melo, 2222, Piedade, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Piedade",planos:["Amil"],tel:"(81) 3080-0202"},
+{n:"Hapvida — Pronto Atendimento Paulista",tipo:"Clínico geral",b:"Rua Milton Souza Lopes, 84, Centro, Paulista",cidade:"Paulista",bairro:"Centro",planos:["Hapvida"],tel:"4002-3633"},
+{n:"Hapvida — Diagnóstico e Laboratório Paulista",tipo:"Exames / laboratório",b:"Rua Epitácio Pessoa, 231, Centro, Paulista",cidade:"Paulista",bairro:"Centro",planos:["Hapvida"],tel:"4002-3633"},
+{n:"Essencial Odontologia (Hapvida Odonto)",tipo:"Dentista",b:"Av. Zequinha Barreto, 32, loja 2, Piedade, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Piedade",planos:["Hapvida"],tel:"(81) 3093-0212"},
+{n:"Consultório Odontológico Mais Orto (Hapvida Odonto)",tipo:"Dentista",b:"Rua Maria Rita Barradas, 127, loja 107, Piedade, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Piedade",planos:["Hapvida"],tel:"(81) 99122-4839"},
+{n:"Priscilla Parente Odontologia (Hapvida Odonto)",tipo:"Dentista",b:"Av. Bernardo Vieira de Melo, 1650, sala 16A, Piedade, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Piedade",planos:["Hapvida"],tel:"(81) 3096-2040"},
+{n:"José Luis Zagaceta Soria (Hapvida Odonto)",tipo:"Dentista",b:"Rua Arão Lins de Andrade, 658, Piedade, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Piedade",planos:["Hapvida"],tel:""},
+{n:"C & V Saúde Odontológica (Hapvida Odonto)",tipo:"Dentista",b:"Av. Bernardo Vieira de Melo, 1650, Piedade, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Piedade",planos:["Hapvida"],tel:"(81) 3468-1142"},
+{n:"Rebeca Machado (Hapvida Odonto)",tipo:"Dentista",b:"Av. Bernardo Vieira de Melo, 4243, sala 15, Piedade, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Piedade",planos:["Hapvida"],tel:"(81) 98454-3442"},
+{n:"Consultório Tratte Saúde (Hapvida Odonto)",tipo:"Dentista",b:"Rua Doutor Luiz Regueira, 348, Prazeres, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Prazeres",planos:["Hapvida"],tel:"(81) 9284-7004"},
+{n:"T&R Clínica Odontológica (Hapvida Odonto)",tipo:"Dentista",b:"Rua Major Celso da Câmara Lima, 80, sala 3, Prazeres, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Prazeres",planos:["Hapvida"],tel:"(81) 3476-6016"},
+{n:"El Lopes Clínica Odontológica (Hapvida Odonto)",tipo:"Dentista",b:"Rua Arão Lins de Andrade, 606, Prazeres, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Prazeres",planos:["Hapvida"],tel:"(81) 3376-8942"},
+{n:"Central do Sorriso Clínica Odontológica (Hapvida Odonto)",tipo:"Dentista",b:"Rua Arão Lins de Andrade, 18, Prazeres, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Prazeres",planos:["Hapvida"],tel:"(81) 3476-6084"},
+{n:"Sérgio Antonio Pereira de Sobral (Hapvida Odonto)",tipo:"Dentista",b:"Rua Arão Lins de Andrade, 711, sala 5, Prazeres, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Prazeres",planos:["Hapvida"],tel:"(81) 3461-1556"},
+{n:"Odontol Lopes e Kenio (Hapvida Odonto)",tipo:"Dentista",b:"Av. Barão de Lucena, 228, sala 2, Centro, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Centro",planos:["Hapvida"],tel:"(81) 3481-4247"},
+{n:"Multiorto Odontologia (Hapvida Odonto)",tipo:"Dentista",b:"Rua Bernardo Vieira de Melo, 14, Centro, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Centro",planos:["Hapvida"],tel:"(81) 3481-4452"},
+{n:"Med Odonto (Hapvida Odonto)",tipo:"Dentista",b:"Praça General Dantas Barreto, 19, Centro, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Centro",planos:["Hapvida"],tel:"(81) 3481-8052"},
+{n:"Prestige Odontologia (Hapvida Odonto)",tipo:"Dentista",b:"Rua Major Celso da Câmara Lima, 80, sala 4, Cajueiro Seco, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Cajueiro Seco",planos:["Hapvida"],tel:"(81) 3476-6016"},
+{n:"R Calixto Rocha (Hapvida Odonto)",tipo:"Dentista",b:"Av. Barreto de Menezes, 283, loja A, Cajueiro Seco, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Cajueiro Seco",planos:["Hapvida"],tel:"(81) 98591-3651"},
+{n:"Karla Marcela Conceição Lima do Nascimento (Hapvida Odonto)",tipo:"Dentista",b:"Av. Barreto de Menezes, 381, 1º andar, sala 201, Cajueiro Seco, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Cajueiro Seco",planos:["Hapvida"],tel:"(81) 3476-1473"},
+{n:"Aura Dental (Hapvida Odonto)",tipo:"Dentista",b:"Av. Presidente Castelo Branco, 2842, loja 4, Candeias, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Candeias",planos:["Hapvida"],tel:"(81) 9475-4041"},
+{n:"Alda Patrícia Tavares Ramos (Hapvida Odonto)",tipo:"Dentista",b:"Rua José Nunes da Cunha, 5676, salas 5 e 6, Candeias, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Candeias",planos:["Hapvida"],tel:""},
+{n:"Dental Prime Odontologia (Hapvida Odonto)",tipo:"Dentista",b:"Av. dos Guararapes, 1229, loja A, Guararapes, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Guararapes",planos:["Hapvida"],tel:"(81) 8216-4938"},
+{n:"Novo Sorriso Consultório Odontológico (Hapvida Odonto)",tipo:"Dentista",b:"Av. Doutor Júlio Maranhão, 128A, 2º andar, Guararapes, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Guararapes",planos:["Hapvida"],tel:"(81) 99663-5478"},
+{n:"Top Dente Odonto (Hapvida Odonto)",tipo:"Dentista",b:"Av. Governador Agamenon Magalhães, 715, sala 4, Cavaleiro, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Cavaleiro",planos:["Hapvida"],tel:"(81) 98744-6645"},
+{n:"Oral Center (Hapvida Odonto)",tipo:"Dentista",b:"Rua Silvino Macedo, 138, sala 101, Cavaleiro, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Cavaleiro",planos:["Hapvida"],tel:"(81) 99203-0096"}
 ];
-function cidadeDe(i){return i.b.includes("Olinda")?"Olinda":"Recife"}
-function destino(i){return i.b+(i.b.includes("Olinda")?", PE":(i.b.endsWith("Recife")?", PE":", Recife, PE"))}
+function cidadeDe(i){if(i.cidade)return i.cidade;return i.b.includes("Olinda")?"Olinda":"Recife"}
+function bairroDe(i){
+ if(i.bairro)return i.bairro;
+ var partes=i.b.split(",").map(function(x){return x.trim()});
+ var cidades=["Recife","Olinda","Jaboatão dos Guararapes","Paulista","Camaragibe"];
+ if(cidades.includes(partes[partes.length-1]))partes.pop();
+ var cand=partes[partes.length-1]||"";
+ if(!cand||/^\d+$/.test(cand)||/^(sala|loja|shopping)/i.test(cand))return "";
+ if(/^(rua|r\.|av\.|avenida|estrada|praça|travessa)/i.test(cand))return "";
+ return cand;
+}
+function destino(i){return i.b+", PE"}
+function origem(){var c=document.getElementById("cidade").value,b=document.getElementById("bairro").value;return (b&&b!=="Todos os bairros"?b+", ":"")+c+", PE"}
+function montarBairros(){
+ var cidade=document.getElementById("cidade").value;
+ var atual=document.getElementById("bairro").value;
+ var bs=[...new Set(EXEMPLOS.filter(function(i){return cidadeDe(i)===cidade&&!i.planos.join(" ").includes("não confirmado")&&!i.planos.join(" ").includes("confirmar")}).map(bairroDe).filter(Boolean))].sort(function(a,b){return a.localeCompare(b,"pt-BR")});
+ var sel=document.getElementById("bairro");
+ sel.innerHTML='<option>Todos os bairros</option>'+bs.map(function(b){return '<option>'+b+'</option>'}).join("");
+ sel.value=bs.includes(atual)?atual:"Todos os bairros";
+}
 function mostrar(itens){
  document.getElementById("lista").innerHTML=itens.length?itens.map(function(i){
-  return '<div class="item"><h3>'+i.n+'</h3><div class="perto">📍 '+i.b+'</div><span class="tag">🏙️ '+cidadeDe(i)+'</span>'+(i.tel?'<div>☎️ <a href="tel:+55'+i.tel.replace(/\D/g,"")+'">'+i.tel+'</a></div>':'<div>☎️ Telefone a confirmar</div>')+'<div><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(destino(i))+'">🧭 Ver rota no mapa</a></div>'+i.planos.map(function(p){return '<span class="tag">'+p+'</span>'}).join("")+'<iframe style="width:100%;height:220px;border:0;border-radius:12px;margin-top:8px" loading="lazy" src="https://maps.google.com/maps?saddr=Ipsep,+Recife&daddr='+encodeURIComponent(destino(i))+'&output=embed"></iframe></div>'}).join("")
-  :'<div class="item"><h3>Ainda sem lugar confirmado aqui</h3><p>Não achamos, nas fontes oficiais, lugar confirmado desse plano nesse tipo em Recife/Olinda — e não vamos inventar. Dentista, em vários planos, é plano separado (odonto).</p><p><strong>Confirma direto na central do teu plano:</strong></p>'+centralDoPlano()+'</div>';
+  return '<div class="item"><h3>'+i.n+'</h3><div class="perto">📍 '+i.b+'</div><span class="tag">🏙️ '+cidadeDe(i)+'</span>'+(bairroDe(i)?'<span class="tag">'+bairroDe(i)+'</span>':'')+(i.tel?'<div>☎️ <a href="tel:+55'+i.tel.replace(/\D/g,"")+'">'+i.tel+'</a></div>':'<div>☎️ Telefone a confirmar</div>')+'<div><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(destino(i))+'">🧭 Ver rota no mapa</a></div>'+i.planos.map(function(p){return '<span class="tag">'+p+'</span>'}).join("")+'<iframe style="width:100%;height:220px;border:0;border-radius:12px;margin-top:8px" loading="lazy" src="https://maps.google.com/maps?saddr='+encodeURIComponent(origem())+'&daddr='+encodeURIComponent(destino(i))+'&output=embed"></iframe></div>'}).join("")
+  :'<div class="item"><h3>Ainda sem lugar confirmado aqui</h3><p>Não achamos, nas fontes oficiais do plano ou da clínica, lugar confirmado desse plano nesse tipo em '+document.getElementById("cidade").value+(document.getElementById("bairro").value!=="Todos os bairros"?' ('+document.getElementById("bairro").value+')':'')+' — e não vamos inventar. Tenta “Todos os bairros” ou outra cidade da lista. Dentista, em vários planos, é plano separado (odonto).</p><p><strong>Confirma direto na central do teu plano:</strong></p>'+centralDoPlano()+'</div>';
 }
-function centralDoPlano(){var plano=document.getElementById("plano").value;var c={"Hapvida":["4002-3633","Central Hapvida (agendamento)"],"Unimed":["(81) 3413-8400","Call Center Unimed Recife 24h"],"Amil":["3004-1000","Central Amil (capitais)"],"SulAmérica":["4004-5900","Central SulAmérica Saúde"]}[plano];return c?'<p>☎️ <a href="tel:+55'+c[0].replace(/\D/g,"")+'"><strong>'+c[0]+'</strong></a> — '+c[1]+'</p>':'<p>☎️ Liga pra central do teu plano ou olha o guia médico no aplicativo dele.</p>'}
+function centralDoPlano(){var plano=document.getElementById("plano").value;var c={"Hapvida":["4002-3633","Central Hapvida (agendamento)"],"Unimed":["(81) 3413-8400","Call Center Unimed Recife 24h"],"Amil":["3004-1000","Central Amil (capitais)"],"Bradesco Saúde":["4004-2700","Central de Relacionamento Bradesco Saúde (capitais e regiões metropolitanas)"],"SulAmérica":["4004-5900","Central SulAmérica Saúde"]}[plano];return c?'<p>☎️ <a href="tel:+55'+c[0].replace(/\D/g,"")+'"><strong>'+c[0]+'</strong></a> — '+c[1]+'</p>':'<p>☎️ Liga pra central do teu plano ou olha o guia médico no aplicativo dele.</p>'}
 function buscar(){
- var plano=document.getElementById("plano").value,tipo=document.getElementById("tipo").value,bairro=document.getElementById("bairro").value,cidade=document.getElementById("cidade").value;
- var querOlinda=/olinda/i.test(bairro);
- var itens=EXEMPLOS.filter(function(i){return i.tipo===tipo&&i.planos.includes(plano)&&(cidade==="Recife e Olinda"||cidadeDe(i)===cidade.replace("Só ",""))});
- itens.sort(function(a,b){return (cidadeDe(a)===(querOlinda?"Olinda":"Recife")?0:1)-(cidadeDe(b)===(querOlinda?"Olinda":"Recife")?0:1)});
- var rec=itens.filter(function(i){return cidadeDe(i)==="Recife"}).length,oli=itens.length-rec;
- document.getElementById("titulo").textContent=tipo+" perto de "+bairro;
- document.getElementById("resumo").textContent=(itens.length===1?"1 lugar: ":itens.length+" lugares: ")+rec+" em Recife · "+oli+" em Olinda"+(querOlinda?" — Olinda primeiro":" — Recife primeiro");
+ var plano=document.getElementById("plano").value,tipo=document.getElementById("tipo").value,cidade=document.getElementById("cidade").value,bairro=document.getElementById("bairro").value;
+ var itens=EXEMPLOS.filter(function(i){return i.tipo===tipo&&i.planos.includes(plano)&&cidadeDe(i)===cidade&&(bairro==="Todos os bairros"||bairroDe(i)===bairro)});
+ document.getElementById("titulo").textContent=tipo+" em "+cidade+(bairro!=="Todos os bairros"?" — "+bairro:"");
+ document.getElementById("resumo").textContent=itens.length===1?"1 lugar confirmado":itens.length+" lugares confirmados";
+ document.getElementById("mapa").src="https://www.google.com/maps?q="+encodeURIComponent(origem())+"&output=embed";
  mostrar(itens);
 }
-["plano","tipo","cidade"].forEach(function(id){document.getElementById(id).addEventListener("change",buscar)});buscar();
+document.getElementById("cidade").addEventListener("change",function(){montarBairros();buscar()});
+["plano","tipo","bairro"].forEach(function(id){document.getElementById(id).addEventListener("change",buscar)});
+montarBairros();buscar();
 </script><div style="text-align:center;padding:16px"><button onclick="instalarAndroid()" style="padding:14px 20px;border-radius:12px;border:0;background:#0f4c5c;color:#fff;font-size:18px;margin:4px">📲 Baixar no Android</button><button onclick="alert('No iPhone: abra no Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.')" style="padding:14px 20px;border-radius:12px;border:0;background:#14532d;color:#fff;font-size:18px;margin:4px">🍎 Baixar no iPhone (iOS)</button></div><script>let deferred;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});function instalarAndroid(){if(deferred){deferred.prompt()}else{alert("No Android: abra no Chrome, toque nos três pontinhos e em Instalar aplicativo / Adicionar à tela inicial.")}}if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}</script></body></html>
