@@ -121,13 +121,17 @@ var EXEMPLOS=[
 {n:"Meu Doutor Novamed Recife",tipo:"Cardiologista",b:"Av. República do Líbano, 251, Pina, Recife",cidade:"Recife",planos:["Bradesco Saúde"],tel:""},
 {n:"Meu Doutor Novamed Recife",tipo:"Neurologista",b:"Av. República do Líbano, 251, Pina, Recife",cidade:"Recife",planos:["Bradesco Saúde"],tel:""},
 {n:"Meu Doutor Novamed Recife",tipo:"Ortopedista",b:"Av. República do Líbano, 251, Pina, Recife",cidade:"Recife",planos:["Bradesco Saúde"],tel:""},
-{n:"Meu Doutor Novamed Recife",tipo:"Clínico geral",b:"Av. República do Líbano, 251, Pina, Recife",cidade:"Recife",planos:["Bradesco Saúde"],tel:""}
+{n:"Meu Doutor Novamed Recife",tipo:"Clínico geral",b:"Av. República do Líbano, 251, Pina, Recife",cidade:"Recife",planos:["Bradesco Saúde"],tel:""},
+{n:"Hospital Unimed Recife",tipo:"Fisioterapia",b:"R. Esperanto, Ilha do Leite, Recife",cidade:"Recife",planos:["Unimed"],tel:""},
+{n:"Hospital Santa Joana Recife",tipo:"Cardiologista",b:"R. Joaquim Nabuco, 200, Graças, Recife",cidade:"Recife",planos:["Amil"],tel:"(81) 3216-6611"},
+{n:"Hospital Santa Joana Recife",tipo:"Neurologista",b:"R. Joaquim Nabuco, 200, Graças, Recife",cidade:"Recife",planos:["SulAmérica"],tel:"(81) 3216-6611"},
+{n:"Hospital Santa Joana Recife",tipo:"Ortopedista",b:"R. Joaquim Nabuco, 200, Graças, Recife",cidade:"Recife",planos:["Bradesco Saúde"],tel:"(81) 3216-6611"}
 ];
 function cidadeDe(i){return i.b.includes("Olinda")?"Olinda":"Recife"}
 function destino(i){return i.b+(i.b.includes("Olinda")?", PE":(i.b.endsWith("Recife")?", PE":", Recife, PE"))}
 function mostrar(itens){
  document.getElementById("lista").innerHTML=itens.length?itens.map(function(i){
-  return '<div class="item"><h3>'+i.n+'</h3><div class="perto">📍 '+i.b+'</div><span class="tag">🏙️ '+cidadeDe(i)+'</span>'+(i.tel?'<div>☎️ <a href="tel:+55'+i.tel.replace(/\D/g,"")+'">'+i.tel+'</a></div>':'<div>☎️ Telefone a confirmar</div>')+'<div><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(destino(i))+'">🧭 Como chegar (GPS)</a></div>'+i.planos.map(function(p){return '<span class="tag">'+p+'</span>'}).join("")+'</div>'}).join("")
+  return '<div class="item"><h3>'+i.n+'</h3><div class="perto">📍 '+i.b+'</div><span class="tag">🏙️ '+cidadeDe(i)+'</span>'+(i.tel?'<div>☎️ <a href="tel:+55'+i.tel.replace(/\D/g,"")+'">'+i.tel+'</a></div>':'<div>☎️ Telefone a confirmar</div>')+'<div><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(destino(i))+'">🧭 Ver rota no mapa</a></div>'+i.planos.map(function(p){return '<span class="tag">'+p+'</span>'}).join("")+'<iframe style="width:100%;height:220px;border:0;border-radius:12px;margin-top:8px" loading="lazy" src="https://maps.google.com/maps?saddr=Ipsep,+Recife&daddr='+encodeURIComponent(destino(i))+'&output=embed"></iframe></div>'}).join("")
   :'<div class="item">Nenhum lugar com esse plano ainda nessa lista. Tenta outra cidade ou outro tipo.</div>';
 }
 function buscar(){
