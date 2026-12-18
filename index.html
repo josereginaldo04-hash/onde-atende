@@ -31,7 +31,7 @@ h2,h3{color:#fff}
 <label>2. Qual é o bairro?</label>
 <select id="bairro"><option>Todos os bairros</option></select>
 <label>3. Qual é o seu plano de saúde?</label>
-<select id="plano"><option>Unimed</option><option>Hapvida</option><option>Amil</option><option>Bradesco Saúde</option><option>SulAmérica</option><option>Outro</option></select>
+<select id="plano"><option>Unimed Recife</option><option>Hapvida</option><option>Amil</option><option>Bradesco Saúde</option><option>SulAmérica</option></select>
 <label>4. O que você procura?</label>
 <select id="tipo"><option>Fisioterapia</option><option>Nutricionista</option><option>Clínico geral</option><option>Neurologista</option><option>Cardiologista</option><option>Ortopedista</option><option>Dentista</option><option>Exames / laboratório</option></select>
 <button onclick="buscar()">🔎 Procurar perto de mim</button>
@@ -39,7 +39,7 @@ h2,h3{color:#fff}
 <h2 id="titulo">Lugares em Recife</h2><p id="resumo"></p>
 <div class="card"><h3>🗺️ Mapa da região</h3><iframe id="mapa" title="Mapa da região escolhida" src="https://www.google.com/maps?q=Recife,+PE&output=embed" style="width:100%;height:320px;border:0;border-radius:12px" loading="lazy"></iframe><p>Toque no mapa pra ampliar e ver as ruas.</p></div>
 <div class="grid" id="lista"></div>
-<div class="card aviso">Só aparece clínica com plano confirmado. Se a lista ficar curta, é porque ainda estamos confirmando plano por plano — melhor poucos certos do que muitos errados. Ligue antes pra confirmar categoria do seu plano.</div>
+<div class="card aviso">A Unimed daqui é a <strong>Unimed Recife</strong> (atende Recife, Olinda, Jaboatão e Paulista). Se a sua carteirinha é de outra Unimed, confirma o intercâmbio na central antes. Só aparece clínica com plano confirmado. Se a lista ficar curta, é porque ainda estamos confirmando plano por plano — melhor poucos certos do que muitos errados. Ligue antes pra confirmar categoria do seu plano.</div>
 <div class="card"><h3>📤 Achou útil? Manda pra alguém</h3><p>Muita gente tem plano e não acha onde usar. Compartilha no WhatsApp:</p><a href="https://wa.me/?text=Onde%20Atende%3F%20Escolha%20seu%20plano%20e%20ache%20cl%C3%ADnica%20perto%20em%20Recife%2C%20Olinda%2C%20Jaboat%C3%A3o%20e%20Paulista%20que%20aceita%20seu%20plano%3A%20https%3A%2F%2Fonde-atende.onrender.com" target="_blank" rel="noopener" style="display:block;text-align:center;background:#15803d;color:#fff;padding:16px;border-radius:14px;font-size:20px;font-weight:800;text-decoration:none">💬 Compartilhar no WhatsApp</a><p style="color:#b8b3d9">Atualizado em 18/12/2026 · Recife, Olinda, Jaboatão dos Guararapes e Paulista · só cidade e bairro com clínica confirmada</p></div>
 </div>
 <footer>Onde Atende? · feito pra quem tem plano e não acha onde usar<br><a href="/sobre.html">Sobre</a> · <a href="/privacidade.html">Privacidade</a></footer>
@@ -118,30 +118,30 @@ var EXEMPLOS=[
 {n:"Hapvida Clínica Bairro Novo II",tipo:"Nutricionista",b:"Av. Pres. Getúlio Vargas, 1803, Bairro Novo, Olinda",cidade:"Olinda",planos:["Hapvida"],tel:"4002-3633"},
 {n:"Hapvida Clínica Bairro Novo II",tipo:"Fisioterapia",b:"Av. Pres. Getúlio Vargas, 1803, Bairro Novo, Olinda",cidade:"Olinda",planos:["Hapvida"],tel:"4002-3633"}
 ,
-{n:"Centro Médico Unimed Recife",tipo:"Clínico geral",b:"R. Paissandu, 368, Boa Vista, Recife",cidade:"Recife",planos:["Unimed"],tel:"(81) 3198-2900"},
-{n:"Centro Médico Unimed Recife",tipo:"Cardiologista",b:"R. Paissandu, 368, Boa Vista, Recife",cidade:"Recife",planos:["Unimed"],tel:"(81) 3198-2900"},
-{n:"LabUni Max Day — Unimed",tipo:"Exames / laboratório",b:"Av. República do Líbano, 251, Pina, Recife",cidade:"Recife",planos:["Unimed"],tel:"(81) 3320-7848"},
+{n:"Centro Médico Unimed Recife",tipo:"Clínico geral",b:"R. Paissandu, 368, Boa Vista, Recife",cidade:"Recife",planos:["Unimed Recife"],tel:"(81) 3198-2900"},
+{n:"Centro Médico Unimed Recife",tipo:"Cardiologista",b:"R. Paissandu, 368, Boa Vista, Recife",cidade:"Recife",planos:["Unimed Recife"],tel:"(81) 3198-2900"},
+{n:"LabUni Max Day — Unimed",tipo:"Exames / laboratório",b:"Av. República do Líbano, 251, Pina, Recife",cidade:"Recife",planos:["Unimed Recife"],tel:"(81) 3320-7848"},
 {n:"Meu Doutor Novamed Recife",tipo:"Nutricionista",b:"Av. República do Líbano, 251, Pina, Recife",cidade:"Recife",planos:["Bradesco Saúde"],tel:""},
 {n:"Meu Doutor Novamed Recife",tipo:"Cardiologista",b:"Av. República do Líbano, 251, Pina, Recife",cidade:"Recife",planos:["Bradesco Saúde"],tel:""},
 {n:"Meu Doutor Novamed Recife",tipo:"Neurologista",b:"Av. República do Líbano, 251, Pina, Recife",cidade:"Recife",planos:["Bradesco Saúde"],tel:""},
 {n:"Meu Doutor Novamed Recife",tipo:"Ortopedista",b:"Av. República do Líbano, 251, Pina, Recife",cidade:"Recife",planos:["Bradesco Saúde"],tel:""},
 {n:"Meu Doutor Novamed Recife",tipo:"Clínico geral",b:"Av. República do Líbano, 251, Pina, Recife",cidade:"Recife",planos:["Bradesco Saúde"],tel:""},
-{n:"Hospital Unimed Recife",tipo:"Fisioterapia",b:"R. Esperanto, Ilha do Leite, Recife",cidade:"Recife",planos:["Unimed"],tel:""},
-{n:"Real Hospital Português",tipo:"Clínico geral",b:"Av. Gov. Agamenon Magalhães, 4760, Paissandu, Recife",cidade:"Recife",planos:["Amil", "Unimed", "Bradesco Saúde", "SulAmérica"],tel:"(81) 3416-1122"},
-{n:"Real Hospital Português",tipo:"Cardiologista",b:"Av. Gov. Agamenon Magalhães, 4760, Paissandu, Recife",cidade:"Recife",planos:["Amil", "Unimed", "Bradesco Saúde", "SulAmérica"],tel:"(81) 3416-1122"},
-{n:"Real Hospital Português",tipo:"Neurologista",b:"Av. Gov. Agamenon Magalhães, 4760, Paissandu, Recife",cidade:"Recife",planos:["Amil", "Unimed", "Bradesco Saúde", "SulAmérica"],tel:"(81) 3416-1122"},
-{n:"Real Hospital Português",tipo:"Ortopedista",b:"Av. Gov. Agamenon Magalhães, 4760, Paissandu, Recife",cidade:"Recife",planos:["Amil", "Unimed", "Bradesco Saúde", "SulAmérica"],tel:"(81) 3416-1122"},
-{n:"Real Hospital Português",tipo:"Exames / laboratório",b:"Av. Gov. Agamenon Magalhães, 4760, Paissandu, Recife",cidade:"Recife",planos:["Amil", "Unimed", "Bradesco Saúde", "SulAmérica"],tel:"(81) 3416-1122"},
-{n:"Hospital Esperança Recife",tipo:"Clínico geral",b:"R. Antônio Gomes de Freitas, 265, Ilha do Leite, Recife",cidade:"Recife",planos:["Amil", "Unimed", "Bradesco Saúde", "SulAmérica"],tel:""},
-{n:"Hospital Esperança Recife",tipo:"Cardiologista",b:"R. Antônio Gomes de Freitas, 265, Ilha do Leite, Recife",cidade:"Recife",planos:["Amil", "Unimed", "Bradesco Saúde", "SulAmérica"],tel:""},
-{n:"Hospital Esperança Recife",tipo:"Neurologista",b:"R. Antônio Gomes de Freitas, 265, Ilha do Leite, Recife",cidade:"Recife",planos:["Amil", "Unimed", "Bradesco Saúde", "SulAmérica"],tel:""},
-{n:"Hospital Esperança Recife",tipo:"Ortopedista",b:"R. Antônio Gomes de Freitas, 265, Ilha do Leite, Recife",cidade:"Recife",planos:["Amil", "Unimed", "Bradesco Saúde", "SulAmérica"],tel:""},
-{n:"Hospital Esperança Recife",tipo:"Exames / laboratório",b:"R. Antônio Gomes de Freitas, 265, Ilha do Leite, Recife",cidade:"Recife",planos:["Amil", "Unimed", "Bradesco Saúde", "SulAmérica"],tel:""},
-{n:"Hospital Santa Joana Recife",tipo:"Clínico geral",b:"R. Joaquim Nabuco, 200, Graças, Recife",cidade:"Recife",planos:["Amil", "Unimed", "SulAmérica", "Bradesco Saúde"],tel:"(81) 3216-6611"},
-{n:"Hospital Santa Joana Recife",tipo:"Cardiologista",b:"R. Joaquim Nabuco, 200, Graças, Recife",cidade:"Recife",planos:["Amil", "Unimed", "SulAmérica", "Bradesco Saúde"],tel:"(81) 3216-6611"},
-{n:"Hospital Santa Joana Recife",tipo:"Neurologista",b:"R. Joaquim Nabuco, 200, Graças, Recife",cidade:"Recife",planos:["Amil", "Unimed", "SulAmérica", "Bradesco Saúde"],tel:"(81) 3216-6611"},
-{n:"Hospital Santa Joana Recife",tipo:"Ortopedista",b:"R. Joaquim Nabuco, 200, Graças, Recife",cidade:"Recife",planos:["Amil", "Unimed", "SulAmérica", "Bradesco Saúde"],tel:"(81) 3216-6611"},
-{n:"Hospital Santa Joana Recife",tipo:"Exames / laboratório",b:"R. Joaquim Nabuco, 200, Graças, Recife",cidade:"Recife",planos:["Amil", "Unimed", "SulAmérica", "Bradesco Saúde"],tel:"(81) 3216-6611"},
+{n:"Hospital Unimed Recife",tipo:"Fisioterapia",b:"R. Esperanto, Ilha do Leite, Recife",cidade:"Recife",planos:["Unimed Recife"],tel:""},
+{n:"Real Hospital Português",tipo:"Clínico geral",b:"Av. Gov. Agamenon Magalhães, 4760, Paissandu, Recife",cidade:"Recife",planos:["Amil", "Unimed Recife", "Bradesco Saúde", "SulAmérica"],tel:"(81) 3416-1122"},
+{n:"Real Hospital Português",tipo:"Cardiologista",b:"Av. Gov. Agamenon Magalhães, 4760, Paissandu, Recife",cidade:"Recife",planos:["Amil", "Unimed Recife", "Bradesco Saúde", "SulAmérica"],tel:"(81) 3416-1122"},
+{n:"Real Hospital Português",tipo:"Neurologista",b:"Av. Gov. Agamenon Magalhães, 4760, Paissandu, Recife",cidade:"Recife",planos:["Amil", "Unimed Recife", "Bradesco Saúde", "SulAmérica"],tel:"(81) 3416-1122"},
+{n:"Real Hospital Português",tipo:"Ortopedista",b:"Av. Gov. Agamenon Magalhães, 4760, Paissandu, Recife",cidade:"Recife",planos:["Amil", "Unimed Recife", "Bradesco Saúde", "SulAmérica"],tel:"(81) 3416-1122"},
+{n:"Real Hospital Português",tipo:"Exames / laboratório",b:"Av. Gov. Agamenon Magalhães, 4760, Paissandu, Recife",cidade:"Recife",planos:["Amil", "Unimed Recife", "Bradesco Saúde", "SulAmérica"],tel:"(81) 3416-1122"},
+{n:"Hospital Esperança Recife",tipo:"Clínico geral",b:"R. Antônio Gomes de Freitas, 265, Ilha do Leite, Recife",cidade:"Recife",planos:["Amil", "Unimed Recife", "Bradesco Saúde", "SulAmérica"],tel:""},
+{n:"Hospital Esperança Recife",tipo:"Cardiologista",b:"R. Antônio Gomes de Freitas, 265, Ilha do Leite, Recife",cidade:"Recife",planos:["Amil", "Unimed Recife", "Bradesco Saúde", "SulAmérica"],tel:""},
+{n:"Hospital Esperança Recife",tipo:"Neurologista",b:"R. Antônio Gomes de Freitas, 265, Ilha do Leite, Recife",cidade:"Recife",planos:["Amil", "Unimed Recife", "Bradesco Saúde", "SulAmérica"],tel:""},
+{n:"Hospital Esperança Recife",tipo:"Ortopedista",b:"R. Antônio Gomes de Freitas, 265, Ilha do Leite, Recife",cidade:"Recife",planos:["Amil", "Unimed Recife", "Bradesco Saúde", "SulAmérica"],tel:""},
+{n:"Hospital Esperança Recife",tipo:"Exames / laboratório",b:"R. Antônio Gomes de Freitas, 265, Ilha do Leite, Recife",cidade:"Recife",planos:["Amil", "Unimed Recife", "Bradesco Saúde", "SulAmérica"],tel:""},
+{n:"Hospital Santa Joana Recife",tipo:"Clínico geral",b:"R. Joaquim Nabuco, 200, Graças, Recife",cidade:"Recife",planos:["Amil", "Unimed Recife", "SulAmérica", "Bradesco Saúde"],tel:"(81) 3216-6611"},
+{n:"Hospital Santa Joana Recife",tipo:"Cardiologista",b:"R. Joaquim Nabuco, 200, Graças, Recife",cidade:"Recife",planos:["Amil", "Unimed Recife", "SulAmérica", "Bradesco Saúde"],tel:"(81) 3216-6611"},
+{n:"Hospital Santa Joana Recife",tipo:"Neurologista",b:"R. Joaquim Nabuco, 200, Graças, Recife",cidade:"Recife",planos:["Amil", "Unimed Recife", "SulAmérica", "Bradesco Saúde"],tel:"(81) 3216-6611"},
+{n:"Hospital Santa Joana Recife",tipo:"Ortopedista",b:"R. Joaquim Nabuco, 200, Graças, Recife",cidade:"Recife",planos:["Amil", "Unimed Recife", "SulAmérica", "Bradesco Saúde"],tel:"(81) 3216-6611"},
+{n:"Hospital Santa Joana Recife",tipo:"Exames / laboratório",b:"R. Joaquim Nabuco, 200, Graças, Recife",cidade:"Recife",planos:["Amil", "Unimed Recife", "SulAmérica", "Bradesco Saúde"],tel:"(81) 3216-6611"},
 {n:"Hapclínica Boa Viagem",tipo:"Fisioterapia",b:"R. Dhalia, 95, Boa Viagem, Recife",cidade:"Recife",planos:["Hapvida"],tel:"4002-2870"},
 {n:"Hapclínica Boa Viagem",tipo:"Clínico geral",b:"R. Dhalia, 95, Boa Viagem, Recife",cidade:"Recife",planos:["Hapvida"],tel:"4002-2870"},
 {n:"Hapvida Clínica Espinheiro",tipo:"Clínico geral",b:"R. José Luís da Silveira Barros, 122, Espinheiro, Recife",cidade:"Recife",planos:["Hapvida"],tel:""},
@@ -156,14 +156,14 @@ var EXEMPLOS=[
 {n:"Consultório Ania Cristina — prótese dentária (confirmar)",tipo:"Dentista",b:"Rua do Riachuelo, 105, sala 316, Boa Vista, Recife",cidade:"Recife",planos:["Hapvida"],tel:""},
 {n:"Vida Imagem Zona Sul (Hapvida)",tipo:"Exames / laboratório",b:"Rua João Cardoso Aires, 647, Boa Viagem, Recife",cidade:"Recife",bairro:"Boa Viagem",planos:["Hapvida"],tel:"(81) 3255-9010"},
 {n:"Hapvida Laboratório Vida e Imagem Agamenon Magalhães",tipo:"Exames / laboratório",b:"Av. Gov. Agamenon Magalhães, 107, Boa Vista, Recife",cidade:"Recife",planos:["Hapvida"],tel:"(81) 3198-4570"},
-{n:"Emergência 24h de Olinda — Unimed Recife",tipo:"Clínico geral",b:"Av. Governador Carlos de Lima Cavalcanti, 1475, Casa Caiada, Olinda",cidade:"Olinda",planos:["Unimed"],tel:"(81) 3301-5522"},
-{n:"Emergência 24h de Olinda — Unimed Recife",tipo:"Cardiologista",b:"Av. Governador Carlos de Lima Cavalcanti, 1475, Casa Caiada, Olinda",cidade:"Olinda",planos:["Unimed"],tel:"(81) 3301-5522"},
-{n:"Emergência 24h de Olinda — Unimed Recife",tipo:"Ortopedista",b:"Av. Governador Carlos de Lima Cavalcanti, 1475, Casa Caiada, Olinda",cidade:"Olinda",planos:["Unimed"],tel:"(81) 3301-5522"},
-{n:"Hospital Esperança Olinda",tipo:"Cardiologista",b:"Av. Dr. José Augusto Moreira, 810, Casa Caiada, Olinda",cidade:"Olinda",planos:["Unimed"],tel:"3003-3230"},
-{n:"LAB Uni — Boa Viagem (Unimed)",tipo:"Exames / laboratório",b:"Av. Conselheiro Aguiar, 1415, Boa Viagem, Recife",cidade:"Recife",planos:["Unimed"],tel:"(81) 3413-8085"},
-{n:"LAB Uni — Casa Forte (Unimed)",tipo:"Exames / laboratório",b:"Av. Dezessete de Agosto, 336, Casa Forte, Recife",cidade:"Recife",planos:["Unimed"],tel:"(81) 3320-7519"},
-{n:"LAB Uni — Paissandu (Unimed)",tipo:"Exames / laboratório",b:"Rua Paulino de Andrade, 63, Paissandu, Recife",cidade:"Recife",planos:["Unimed"],tel:""},
-{n:"LabUni Graças (Unimed)",tipo:"Exames / laboratório",b:"Av. Rui Barbosa, 218, Graças, Recife",cidade:"Recife",planos:["Unimed"],tel:""},
+{n:"Emergência 24h de Olinda — Unimed Recife",tipo:"Clínico geral",b:"Av. Governador Carlos de Lima Cavalcanti, 1475, Casa Caiada, Olinda",cidade:"Olinda",planos:["Unimed Recife"],tel:"(81) 3301-5522"},
+{n:"Emergência 24h de Olinda — Unimed Recife",tipo:"Cardiologista",b:"Av. Governador Carlos de Lima Cavalcanti, 1475, Casa Caiada, Olinda",cidade:"Olinda",planos:["Unimed Recife"],tel:"(81) 3301-5522"},
+{n:"Emergência 24h de Olinda — Unimed Recife",tipo:"Ortopedista",b:"Av. Governador Carlos de Lima Cavalcanti, 1475, Casa Caiada, Olinda",cidade:"Olinda",planos:["Unimed Recife"],tel:"(81) 3301-5522"},
+{n:"Hospital Esperança Olinda",tipo:"Cardiologista",b:"Av. Dr. José Augusto Moreira, 810, Casa Caiada, Olinda",cidade:"Olinda",planos:["Unimed Recife"],tel:"3003-3230"},
+{n:"LAB Uni — Boa Viagem (Unimed)",tipo:"Exames / laboratório",b:"Av. Conselheiro Aguiar, 1415, Boa Viagem, Recife",cidade:"Recife",planos:["Unimed Recife"],tel:"(81) 3413-8085"},
+{n:"LAB Uni — Casa Forte (Unimed)",tipo:"Exames / laboratório",b:"Av. Dezessete de Agosto, 336, Casa Forte, Recife",cidade:"Recife",planos:["Unimed Recife"],tel:"(81) 3320-7519"},
+{n:"LAB Uni — Paissandu (Unimed)",tipo:"Exames / laboratório",b:"Rua Paulino de Andrade, 63, Paissandu, Recife",cidade:"Recife",planos:["Unimed Recife"],tel:""},
+{n:"LabUni Graças (Unimed)",tipo:"Exames / laboratório",b:"Av. Rui Barbosa, 218, Graças, Recife",cidade:"Recife",planos:["Unimed Recife"],tel:""},
 {n:"Fisiosaude",tipo:"Fisioterapia",b:"Av. Ministro Marcos Freire, 1615, sala 302, Bairro Novo, Olinda",cidade:"Olinda",planos:["Bradesco Saúde"],tel:"(81) 3493-6199"},
 {n:"Clínica Espaço Saúde",tipo:"Fisioterapia",b:"Av. Prof. Andrade Bezerra, 1108, Salgadinho, Olinda",cidade:"Olinda",planos:["Bradesco Saúde"],tel:"(81) 3244-0702"},
 {n:"SS Fisioterapia",tipo:"Fisioterapia",b:"Derby, Recife",cidade:"Recife",planos:["Bradesco Saúde"],tel:"(81) 3221-8516"},
@@ -176,11 +176,11 @@ var EXEMPLOS=[
 {n:"Dr. Dente (Bradesco Dental)",tipo:"Dentista",b:"Av. Visconde de Jequitinhonha, Boa Viagem, Recife",cidade:"Recife",planos:["Bradesco Saúde"],tel:"(81) 99229-4004"},
 {n:"Companhia do Sorriso (Amil Dental)",tipo:"Dentista",b:"Av. João de Barros, 750, Boa Vista, Recife",cidade:"Recife",planos:["Amil"],tel:"(81) 3011-8200"},
 {n:"A3 Odontologia Patteo (Amil Dental)",tipo:"Dentista",b:"Rua Carmelita Soares Muniz de Araújo, 225, Shopping Patteo, Casa Caiada, Olinda",cidade:"Olinda",planos:["Amil"],tel:"(81) 98404-0488"},
-{n:"Hospital Memorial Guararapes",tipo:"Nutricionista",b:"Av. Dr. Júlio Maranhão, 911, Prazeres, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Prazeres",planos:["Unimed","Amil","Bradesco Saúde","SulAmérica"],tel:"(81) 3461-5300"},
-{n:"Hospital Memorial Guararapes",tipo:"Clínico geral",b:"Av. Dr. Júlio Maranhão, 911, Prazeres, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Prazeres",planos:["Unimed","Amil","Bradesco Saúde","SulAmérica"],tel:"(81) 3461-5300"},
-{n:"Hospital Memorial Guararapes",tipo:"Neurologista",b:"Av. Dr. Júlio Maranhão, 911, Prazeres, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Prazeres",planos:["Unimed","Amil","Bradesco Saúde","SulAmérica"],tel:"(81) 3461-5300"},
-{n:"Hospital Memorial Guararapes",tipo:"Cardiologista",b:"Av. Dr. Júlio Maranhão, 911, Prazeres, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Prazeres",planos:["Unimed","Amil","Bradesco Saúde","SulAmérica"],tel:"(81) 3461-5300"},
-{n:"Hospital Memorial Guararapes",tipo:"Ortopedista",b:"Av. Dr. Júlio Maranhão, 911, Prazeres, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Prazeres",planos:["Unimed","Amil","Bradesco Saúde","SulAmérica"],tel:"(81) 3461-5300"},
+{n:"Hospital Memorial Guararapes",tipo:"Nutricionista",b:"Av. Dr. Júlio Maranhão, 911, Prazeres, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Prazeres",planos:["Unimed Recife","Amil","Bradesco Saúde","SulAmérica"],tel:"(81) 3461-5300"},
+{n:"Hospital Memorial Guararapes",tipo:"Clínico geral",b:"Av. Dr. Júlio Maranhão, 911, Prazeres, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Prazeres",planos:["Unimed Recife","Amil","Bradesco Saúde","SulAmérica"],tel:"(81) 3461-5300"},
+{n:"Hospital Memorial Guararapes",tipo:"Neurologista",b:"Av. Dr. Júlio Maranhão, 911, Prazeres, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Prazeres",planos:["Unimed Recife","Amil","Bradesco Saúde","SulAmérica"],tel:"(81) 3461-5300"},
+{n:"Hospital Memorial Guararapes",tipo:"Cardiologista",b:"Av. Dr. Júlio Maranhão, 911, Prazeres, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Prazeres",planos:["Unimed Recife","Amil","Bradesco Saúde","SulAmérica"],tel:"(81) 3461-5300"},
+{n:"Hospital Memorial Guararapes",tipo:"Ortopedista",b:"Av. Dr. Júlio Maranhão, 911, Prazeres, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Prazeres",planos:["Unimed Recife","Amil","Bradesco Saúde","SulAmérica"],tel:"(81) 3461-5300"},
 {n:"Hospital Memorial Guararapes",tipo:"Exames / laboratório",b:"Av. Dr. Júlio Maranhão, 911, Prazeres, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Prazeres",planos:["Amil","Bradesco Saúde"],tel:"(81) 3461-5300"},
 {n:"Humanitas Centro Médico",tipo:"Clínico geral",b:"Av. Bernardo Vieira de Melo, 2222, Piedade, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Piedade",planos:["Amil"],tel:"(81) 3080-0202"},
 {n:"Humanitas Centro Médico",tipo:"Neurologista",b:"Av. Bernardo Vieira de Melo, 2222, Piedade, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Piedade",planos:["Amil"],tel:"(81) 3080-0202"},
@@ -216,9 +216,9 @@ var EXEMPLOS=[
 {n:"Centro Diagnóstico Boris Berenstein — Unidade Piedade",tipo:"Exames / laboratório",b:"Av. Bernardo Vieira de Melo, 1330, Piedade, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Piedade",planos:["Amil"],tel:"(81) 3216-1900"},
 {n:"ClinicAll Saúde Integrada — Unidade Candeias",tipo:"Exames / laboratório",b:"Rua Saturnino Pessoa, 148, Candeias, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Candeias",planos:["Amil"],tel:"(81) 3468-1999"},
 {n:"Dr. Dente (SulAmérica Odonto / Hapvida Odonto)",tipo:"Dentista",b:"Rua Visconde de Jequitinhonha, 1234, sala 212, Boa Viagem, Recife",cidade:"Recife",bairro:"Boa Viagem",planos:["SulAmérica","Hapvida"],tel:"(81) 99229-4004"},
-{n:"Diagmax — Derby",tipo:"Exames / laboratório",b:"Rua Amaro Bezerra, 550, Derby, Recife",cidade:"Recife",bairro:"Derby",planos:["Amil","Bradesco Saúde","SulAmérica","Unimed"],tel:"(81) 4004-3230"},
-{n:"Diagmax — Shopping RioMar",tipo:"Exames / laboratório",b:"Av. República do Líbano, 251, Pina, Recife",cidade:"Recife",bairro:"Pina",planos:["Amil","Bradesco Saúde","SulAmérica","Unimed"],tel:"(81) 4004-3230"},
-{n:"Diagmax — Shopping Recife",tipo:"Exames / laboratório",b:"Rua Padre Carapuceiro, 777, Boa Viagem, Recife",cidade:"Recife",bairro:"Boa Viagem",planos:["Amil","Bradesco Saúde","SulAmérica","Unimed"],tel:"(81) 4004-3230"}
+{n:"Diagmax — Derby",tipo:"Exames / laboratório",b:"Rua Amaro Bezerra, 550, Derby, Recife",cidade:"Recife",bairro:"Derby",planos:["Amil","Bradesco Saúde","SulAmérica","Unimed Recife"],tel:"(81) 4004-3230"},
+{n:"Diagmax — Shopping RioMar",tipo:"Exames / laboratório",b:"Av. República do Líbano, 251, Pina, Recife",cidade:"Recife",bairro:"Pina",planos:["Amil","Bradesco Saúde","SulAmérica","Unimed Recife"],tel:"(81) 4004-3230"},
+{n:"Diagmax — Shopping Recife",tipo:"Exames / laboratório",b:"Rua Padre Carapuceiro, 777, Boa Viagem, Recife",cidade:"Recife",bairro:"Boa Viagem",planos:["Amil","Bradesco Saúde","SulAmérica","Unimed Recife"],tel:"(81) 4004-3230"}
 ];
 /* Lista completa de bairros: referência futura/auditoria. NÃO alimenta o seletor — decisão de José (18/12/2026): só aparece cidade/bairro com clínica confirmada, derivado dos lugares abaixo. */
 var BAIRROS_POR_CIDADE={"Recife": ["Recife", "Santo Amaro", "Boa Vista", "Cabanga", "Ilha do Leite", "Paissandu", "Santo Antônio", "São José", "Coelhos", "Soledade", "Ilha Joana Bezerra", "Alto Santa Terezinha", "Água Fria", "Arruda", "Beberibe", "Bomba do Hemetério", "Campo Grande", "Cajueiro", "Campina do Barreto", "Dois Unidos", "Encruzilhada", "Fundão", "Hipódromo", "Linha do Tiro", "Ponto de Parada", "Porto da Madeira", "Peixinhos", "Rosarinho", "Torreão", "Aflitos", "Alto do Mandu", "Apipucos", "Casa Amarela", "Casa Forte", "Derby", "Dois Irmãos", "Espinheiro", "Graças", "Jaqueira", "Monteiro", "Parnamirim", "Poço da Panela", "Santana", "Sítio dos Pintos", "Tamarineira", "Caxangá", "Cidade Universitária", "Cordeiro", "Engenho do Meio", "Ilha do Retiro", "Iputinga", "Madalena", "Prado", "Torre", "Torrões", "Várzea", "Zumbi", "Afogados", "Areias", "Barro", "Bongi", "Caçote", "Coqueiral", "Curado", "Estância", "Jardim São Paulo", "Jiquiá", "Mangueira", "Mustardinha", "Sancho", "San Martin", "Tejipió", "Totó", "Boa Viagem", "Brasília Teimosa", "Imbiribeira", "Ipsep", "Pina", "Alto José Bonifácio", "Alto José do Pinho", "Brejo da Guabiraba", "Brejo do Beberibe", "Córrego do Jenipapo", "Guabiraba", "Macaxeira", "Mangabeira", "Morro da Conceição", "Nova Descoberta", "Passarinho", "Pau Ferro", "Vasco da Gama", "Cohab", "Ibura", "Jordão"], "Olinda": ["Águas Compridas", "Aguazinha", "Alto da Bondade", "Alto da Conquista", "Alto Jardim Conquista", "Alto da Nação", "Alto Nova Olinda", "Alto do Sol Nascente", "Amaro Branco", "Amparo", "Bairro Novo", "Bonsucesso", "Bultrins", "Casa Caiada", "Caixa d'Água", "Carmo", "Cidade Tabajara", "Córrego do Abacaxi", "Fragoso", "Guadalupe", "Jardim Atlântico", "Jardim Brasil", "Jardim Fragoso", "Jatobá", "Milagres", "Monte", "Ouro Preto", "Passarinho", "Peixinhos", "Rio Doce", "Salgadinho", "Santa Tereza", "São Benedito", "Sapucaia", "Sítio Novo", "Tabajara", "Umuarama", "Varadouro", "Vila Popular"], "Jaboatão dos Guararapes": ["Barra de Jangada", "Bulhões", "Cajueiro Seco", "Candeias", "Cavaleiro", "Centro", "Comportas", "Curado", "Curado I", "Curado II", "Curado III", "Curado IV", "Dois Carneiros", "Engenho Velho", "Floriano", "Guararapes", "Jardim Jordão", "Jardim Piedade", "Manassu", "Marcos Freire", "Muribeca", "Muribequinha", "Piedade", "Prazeres", "Rio das Velhas", "Santana", "Santo Aleixo", "Socorro", "Sucupira", "Vargem Fria", "Vila Rica", "Vista Alegre", "Zumbi do Pacheco"], "Paulista": ["Arthur Lundgren I", "Arthur Lundgren II", "Aurora", "Centro", "Cidade Tabajara", "Engenho Maranguape", "Enseadinha", "Fragoso", "Jaguarana", "Jaguaribe", "Janga", "Jardim Maranguape", "Jardim Paulista", "Jardim Paulista Alto", "Jardim Paulista Baixo", "Jardim Velho", "Maranguape I", "Maranguape II", "Maria Farinha", "Mirueira", "Nobre", "Nossa Senhora da Conceição", "Nossa Senhora do Ó", "Paratibe", "Parque do Janga", "Pau Amarelo", "Poty", "Tabajara", "Vila Torres Galvão"], "Camaragibe": ["Alberto Maia", "Aldeia", "Aldeia de Baixo", "Aldeia dos Camarás", "Alto da Boa Vista", "Alto Santo Antônio", "Araçá", "Areeiro", "Bairro dos Estados", "Bairro Novo", "Bairro Novo do Carmelo", "Borralho", "Celeiro das Alegrias Futuras", "Centro", "Céu Azul", "Cosme e Damião", "Estação Nova", "Jardim Primavera", "João Paulo II", "Nazaré", "Oitenta", "Santa Mônica", "Santa Tereza", "Santana", "São João", "São João e São Paulo", "São Paulo", "São Pedro", "Tabatinga", "Timbi", "Vale das Pedreiras", "Vera Cruz", "Viana", "Vila da Fábrica", "Vila da Inabi"]};
@@ -238,17 +238,31 @@ function bairroDe(i){
 }
 function destino(i){return i.b+", PE"}
 function origem(){var c=document.getElementById("cidade").value,b=document.getElementById("bairro").value;return (b&&b!=="Todos os bairros"?b+", ":"")+c+", PE"}
-var PLANOS_CONFIRMADOS=["Unimed","Hapvida","Amil","Bradesco Saúde","SulAmérica"];
+var PLANOS_CONFIRMADOS=["Unimed Recife","Hapvida","Amil","Bradesco Saúde","SulAmérica"];
 function lugarConfirmado(i){return i.planos.some(function(p){return PLANOS_CONFIRMADOS.includes(p)})}
+/* Filtros em cascata (pedido de José, 18/12/2026): cidade, bairro e tipo só
+   aparecem se a combinação plano+tipo+cidade+bairro tiver lugar confirmado.
+   Nada de bairro acumulativo que leva a lista vazia (ex.: Boa Viagem não
+   aparece em Unimed Recife + Fisioterapia, pois não há clínica confirmada). */
+function itensDoPlanoTipo(){
+ var plano=document.getElementById("plano").value,tipo=document.getElementById("tipo").value;
+ return EXEMPLOS.filter(function(i){return i.tipo===tipo&&i.planos.includes(plano)});
+}
 function cidadesComLugar(){
  var ordem=["Recife","Olinda","Jaboatão dos Guararapes","Paulista","Camaragibe"];
- var presentes=[...new Set(EXEMPLOS.filter(lugarConfirmado).map(cidadeDe))];
+ var presentes=[...new Set(itensDoPlanoTipo().map(cidadeDe))];
  return ordem.filter(function(c){return presentes.includes(c)})
   .concat(presentes.filter(function(c){return !ordem.includes(c)}).sort(function(a,b){return a.localeCompare(b,"pt-BR")}));
 }
 function bairrosComLugar(cidade){
- return [...new Set(EXEMPLOS.filter(function(i){return lugarConfirmado(i)&&cidadeDe(i)===cidade})
+ return [...new Set(itensDoPlanoTipo().filter(function(i){return cidadeDe(i)===cidade})
   .map(bairroDe).filter(Boolean))].sort(function(a,b){return a.localeCompare(b,"pt-BR")});
+}
+function tiposComLugar(){
+ var plano=document.getElementById("plano").value,cidade=document.getElementById("cidade").value;
+ var ordem=["Fisioterapia","Nutricionista","Clínico geral","Neurologista","Cardiologista","Ortopedista","Dentista","Exames / laboratório"];
+ var presentes=[...new Set(EXEMPLOS.filter(function(i){return i.planos.includes(plano)&&cidadeDe(i)===cidade}).map(function(i){return i.tipo}))];
+ return ordem.filter(function(t){return presentes.includes(t)});
 }
 function montarCidades(){
  var sel=document.getElementById("cidade");
@@ -256,6 +270,14 @@ function montarCidades(){
  var cs=cidadesComLugar();
  sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join("");
  sel.value=cs.includes(atual)?atual:(cs.includes("Recife")?"Recife":cs[0]);
+}
+function montarTipos(){
+ var sel=document.getElementById("tipo");
+ var atual=sel.value;
+ var ts=tiposComLugar();
+ if(!ts.length)return;
+ sel.innerHTML=ts.map(function(t){return '<option>'+t+'</option>'}).join("");
+ sel.value=ts.includes(atual)?atual:ts[0];
 }
 function montarBairros(){
  var cidade=document.getElementById("cidade").value;
@@ -265,12 +287,25 @@ function montarBairros(){
  sel.innerHTML='<option>Todos os bairros</option>'+bs.map(function(b){return '<option>'+b+'</option>'}).join("");
  sel.value=bs.includes(atual)?atual:"Todos os bairros";
 }
+function atualizarFiltros(){
+ /* Se o tipo não existe pra esse plano em nenhuma cidade (ex.: Unimed Recife
+    + Dentista, que é plano odonto separado), troca pro primeiro tipo válido
+    antes de montar cidade/bairro, pra nunca cair em lista vazia. */
+ var plano=document.getElementById("plano").value,selTipo=document.getElementById("tipo");
+ var ordem=["Fisioterapia","Nutricionista","Clínico geral","Neurologista","Cardiologista","Ortopedista","Dentista","Exames / laboratório"];
+ var validos=ordem.filter(function(t){return EXEMPLOS.some(function(i){return i.tipo===t&&i.planos.includes(plano)})});
+ if(validos.length&&!validos.includes(selTipo.value)){
+  selTipo.innerHTML=validos.map(function(t){return '<option>'+t+'</option>'}).join("");
+  selTipo.value=validos[0];
+ }
+ montarCidades();montarTipos();montarCidades();montarBairros();buscar();
+}
 function mostrar(itens){
  document.getElementById("lista").innerHTML=itens.length?itens.map(function(i){
   return '<div class="item"><h3>'+i.n+'</h3><div class="perto">📍 '+i.b+'</div><span class="tag">🏙️ '+cidadeDe(i)+'</span>'+(bairroDe(i)?'<span class="tag">'+bairroDe(i)+'</span>':'')+(i.tel?'<div>☎️ <a href="tel:+55'+i.tel.replace(/\D/g,"")+'">'+i.tel+'</a></div>':'<div>☎️ Telefone a confirmar</div>')+'<div><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(destino(i))+'">🧭 Ver rota no mapa</a></div>'+i.planos.map(function(p){return '<span class="tag">'+p+'</span>'}).join("")+'<iframe style="width:100%;height:220px;border:0;border-radius:12px;margin-top:8px" loading="lazy" src="https://maps.google.com/maps?saddr='+encodeURIComponent(origem())+'&daddr='+encodeURIComponent(destino(i))+'&output=embed"></iframe></div>'}).join("")
   :'<div class="item"><h3>Ainda sem lugar confirmado aqui</h3><p>Não achamos, nas fontes oficiais do plano ou da clínica, lugar confirmado desse plano nesse tipo em '+document.getElementById("cidade").value+(document.getElementById("bairro").value!=="Todos os bairros"?' ('+document.getElementById("bairro").value+')':'')+' — e não vamos inventar. Tenta “Todos os bairros” ou outra cidade da lista. Dentista, em vários planos, é plano separado (odonto).</p><p><strong>Confirma direto na central do teu plano:</strong></p>'+centralDoPlano()+'</div>';
 }
-function centralDoPlano(){var plano=document.getElementById("plano").value;var c={"Hapvida":["4002-3633","Central Hapvida (agendamento)"],"Unimed":["(81) 3413-8400","Call Center Unimed Recife 24h"],"Amil":["3004-1000","Central Amil (capitais)"],"Bradesco Saúde":["4004-2700","Central de Relacionamento Bradesco Saúde (capitais e regiões metropolitanas)"],"SulAmérica":["4004-5900","Central SulAmérica Saúde"]}[plano];return c?'<p>☎️ <a href="tel:+55'+c[0].replace(/\D/g,"")+'"><strong>'+c[0]+'</strong></a> — '+c[1]+'</p>':'<p>☎️ Liga pra central do teu plano ou olha o guia médico no aplicativo dele.</p>'}
+function centralDoPlano(){var plano=document.getElementById("plano").value;var c={"Hapvida":["4002-3633","Central Hapvida (agendamento)"],"Unimed Recife":["(81) 3413-8400","Call Center Unimed Recife 24h"],"Amil":["3004-1000","Central Amil (capitais)"],"Bradesco Saúde":["4004-2700","Central de Relacionamento Bradesco Saúde (capitais e regiões metropolitanas)"],"SulAmérica":["4004-5900","Central SulAmérica Saúde"]}[plano];return c?'<p>☎️ <a href="tel:+55'+c[0].replace(/\D/g,"")+'"><strong>'+c[0]+'</strong></a> — '+c[1]+'</p>':'<p>☎️ Liga pra central do teu plano ou olha o guia médico no aplicativo dele.</p>'}
 function buscar(){
  var plano=document.getElementById("plano").value,tipo=document.getElementById("tipo").value,cidade=document.getElementById("cidade").value,bairro=document.getElementById("bairro").value;
  var itens=EXEMPLOS.filter(function(i){return i.tipo===tipo&&i.planos.includes(plano)&&cidadeDe(i)===cidade&&(bairro==="Todos os bairros"||bairroDe(i)===bairro)});
@@ -279,7 +314,9 @@ function buscar(){
  document.getElementById("mapa").src="https://www.google.com/maps?q="+encodeURIComponent(origem())+"&output=embed";
  mostrar(itens);
 }
-document.getElementById("cidade").addEventListener("change",function(){montarBairros();buscar()});
-["plano","tipo","bairro"].forEach(function(id){document.getElementById(id).addEventListener("change",buscar)});
-montarCidades();montarBairros();buscar();
+document.getElementById("cidade").addEventListener("change",atualizarFiltros);
+document.getElementById("plano").addEventListener("change",atualizarFiltros);
+document.getElementById("tipo").addEventListener("change",atualizarFiltros);
+document.getElementById("bairro").addEventListener("change",buscar);
+atualizarFiltros();
 </script><div style="text-align:center;padding:16px"><button onclick="instalarAndroid()" style="padding:14px 20px;border-radius:12px;border:0;background:#4f46a5;color:#fff;font-size:18px;margin:4px">📲 Baixar no Android</button><button onclick="alert('No iPhone: abra no Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.')" style="padding:14px 20px;border-radius:12px;border:0;background:#5b4b9e;color:#fff;font-size:18px;margin:4px">🍎 Baixar no iPhone (iOS)</button></div><script>let deferred;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});function instalarAndroid(){if(deferred){deferred.prompt()}else{alert("No Android: abra no Chrome, toque nos três pontinhos e em Instalar aplicativo / Adicionar à tela inicial.")}}if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}</script></body></html>
