@@ -23,7 +23,7 @@ footer{padding:24px;text-align:center;color:#5b6b66}
 <div class="wrap">
 <div class="card">
 <label>1. Qual é a cidade?</label>
-<select id="cidade"><option>Recife</option><option>Olinda</option><option>Jaboatão dos Guararapes</option><option>Paulista</option><option>Camaragibe</option></select>
+<select id="cidade"><option>Recife</option><option>Olinda</option><option>Jaboatão dos Guararapes</option><option>Paulista</option></select>
 <label>2. Qual é o bairro?</label>
 <select id="bairro"><option>Todos os bairros</option></select>
 <label>3. Qual é o seu plano de saúde?</label>
@@ -36,7 +36,7 @@ footer{padding:24px;text-align:center;color:#5b6b66}
 <div class="card"><h3>🗺️ Mapa da região</h3><iframe id="mapa" title="Mapa da região escolhida" src="https://www.google.com/maps?q=Recife,+PE&output=embed" style="width:100%;height:320px;border:0;border-radius:12px" loading="lazy"></iframe><p>Toque no mapa pra ampliar e ver as ruas.</p></div>
 <div class="grid" id="lista"></div>
 <div class="card aviso">Só aparece clínica com plano confirmado. Se a lista ficar curta, é porque ainda estamos confirmando plano por plano — melhor poucos certos do que muitos errados. Ligue antes pra confirmar categoria do seu plano.</div>
-<div class="card"><h3>📤 Achou útil? Manda pra alguém</h3><p>Muita gente tem plano e não acha onde usar. Compartilha no WhatsApp:</p><a href="https://wa.me/?text=Onde%20Atende%3F%20Escolha%20seu%20plano%20e%20ache%20cl%C3%ADnica%20perto%20em%20Recife%2C%20Olinda%2C%20Jaboat%C3%A3o%2C%20Paulista%20e%20Camaragibe%20que%20aceita%20seu%20plano%3A%20https%3A%2F%2Fonde-atende.onrender.com" target="_blank" rel="noopener" style="display:block;text-align:center;background:#128c4a;color:#fff;padding:16px;border-radius:14px;font-size:20px;font-weight:800;text-decoration:none">💬 Compartilhar no WhatsApp</a><p style="color:#5b6b66">Atualizado em 18/12/2026 · Recife, Olinda, Jaboatão dos Guararapes, Paulista e Camaragibe · só clínica com plano confirmado</p></div>
+<div class="card"><h3>📤 Achou útil? Manda pra alguém</h3><p>Muita gente tem plano e não acha onde usar. Compartilha no WhatsApp:</p><a href="https://wa.me/?text=Onde%20Atende%3F%20Escolha%20seu%20plano%20e%20ache%20cl%C3%ADnica%20perto%20em%20Recife%2C%20Olinda%2C%20Jaboat%C3%A3o%20e%20Paulista%20que%20aceita%20seu%20plano%3A%20https%3A%2F%2Fonde-atende.onrender.com" target="_blank" rel="noopener" style="display:block;text-align:center;background:#128c4a;color:#fff;padding:16px;border-radius:14px;font-size:20px;font-weight:800;text-decoration:none">💬 Compartilhar no WhatsApp</a><p style="color:#5b6b66">Atualizado em 18/12/2026 · Recife, Olinda, Jaboatão dos Guararapes e Paulista · só cidade e bairro com clínica confirmada</p></div>
 </div>
 <footer>Onde Atende? · feito pra quem tem plano e não acha onde usar<br><a href="/sobre.html">Sobre</a> · <a href="/privacidade.html">Privacidade</a></footer>
 <script>
@@ -206,8 +206,17 @@ var EXEMPLOS=[
 {n:"Dental Prime Odontologia (Hapvida Odonto)",tipo:"Dentista",b:"Av. dos Guararapes, 1229, loja A, Guararapes, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Guararapes",planos:["Hapvida"],tel:"(81) 8216-4938"},
 {n:"Novo Sorriso Consultório Odontológico (Hapvida Odonto)",tipo:"Dentista",b:"Av. Doutor Júlio Maranhão, 128A, 2º andar, Guararapes, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Guararapes",planos:["Hapvida"],tel:"(81) 99663-5478"},
 {n:"Top Dente Odonto (Hapvida Odonto)",tipo:"Dentista",b:"Av. Governador Agamenon Magalhães, 715, sala 4, Cavaleiro, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Cavaleiro",planos:["Hapvida"],tel:"(81) 98744-6645"},
-{n:"Oral Center (Hapvida Odonto)",tipo:"Dentista",b:"Rua Silvino Macedo, 138, sala 101, Cavaleiro, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Cavaleiro",planos:["Hapvida"],tel:"(81) 99203-0096"}
+{n:"Oral Center (Hapvida Odonto)",tipo:"Dentista",b:"Rua Silvino Macedo, 138, sala 101, Cavaleiro, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Cavaleiro",planos:["Hapvida"],tel:"(81) 99203-0096"},
+{n:"Clínica Mediar — Unidade Piedade",tipo:"Nutricionista",b:"Av. Bernardo Vieira de Melo, 209, The Garden Open Mall, Piedade, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Piedade",planos:["Amil","SulAmérica"],tel:"(81) 3465-8209"},
+{n:"Unimagem Piedade",tipo:"Exames / laboratório",b:"Av. Bernardo Vieira de Melo, 2127, Piedade, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Piedade",planos:["Amil","Bradesco Saúde"],tel:"(81) 3468-1036"},
+{n:"Centro Diagnóstico Boris Berenstein — Unidade Piedade",tipo:"Exames / laboratório",b:"Av. Bernardo Vieira de Melo, 1330, Piedade, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Piedade",planos:["Amil"],tel:"(81) 3216-1900"},
+{n:"ClinicAll Saúde Integrada — Unidade Candeias",tipo:"Exames / laboratório",b:"Rua Saturnino Pessoa, 148, Candeias, Jaboatão dos Guararapes",cidade:"Jaboatão dos Guararapes",bairro:"Candeias",planos:["Amil"],tel:"(81) 3468-1999"},
+{n:"Dr. Dente (SulAmérica Odonto / Hapvida Odonto)",tipo:"Dentista",b:"Rua Visconde de Jequitinhonha, 1234, sala 212, Boa Viagem, Recife",cidade:"Recife",bairro:"Boa Viagem",planos:["SulAmérica","Hapvida"],tel:"(81) 99229-4004"},
+{n:"Diagmax — Derby",tipo:"Exames / laboratório",b:"Rua Amaro Bezerra, 550, Derby, Recife",cidade:"Recife",bairro:"Derby",planos:["Amil","Bradesco Saúde","SulAmérica","Unimed"],tel:"(81) 4004-3230"},
+{n:"Diagmax — Shopping RioMar",tipo:"Exames / laboratório",b:"Av. República do Líbano, 251, Pina, Recife",cidade:"Recife",bairro:"Pina",planos:["Amil","Bradesco Saúde","SulAmérica","Unimed"],tel:"(81) 4004-3230"},
+{n:"Diagmax — Shopping Recife",tipo:"Exames / laboratório",b:"Rua Padre Carapuceiro, 777, Boa Viagem, Recife",cidade:"Recife",bairro:"Boa Viagem",planos:["Amil","Bradesco Saúde","SulAmérica","Unimed"],tel:"(81) 4004-3230"}
 ];
+/* Lista completa de bairros: referência futura/auditoria. NÃO alimenta o seletor — decisão de José (18/12/2026): só aparece cidade/bairro com clínica confirmada, derivado dos lugares abaixo. */
 var BAIRROS_POR_CIDADE={"Recife": ["Recife", "Santo Amaro", "Boa Vista", "Cabanga", "Ilha do Leite", "Paissandu", "Santo Antônio", "São José", "Coelhos", "Soledade", "Ilha Joana Bezerra", "Alto Santa Terezinha", "Água Fria", "Arruda", "Beberibe", "Bomba do Hemetério", "Campo Grande", "Cajueiro", "Campina do Barreto", "Dois Unidos", "Encruzilhada", "Fundão", "Hipódromo", "Linha do Tiro", "Ponto de Parada", "Porto da Madeira", "Peixinhos", "Rosarinho", "Torreão", "Aflitos", "Alto do Mandu", "Apipucos", "Casa Amarela", "Casa Forte", "Derby", "Dois Irmãos", "Espinheiro", "Graças", "Jaqueira", "Monteiro", "Parnamirim", "Poço da Panela", "Santana", "Sítio dos Pintos", "Tamarineira", "Caxangá", "Cidade Universitária", "Cordeiro", "Engenho do Meio", "Ilha do Retiro", "Iputinga", "Madalena", "Prado", "Torre", "Torrões", "Várzea", "Zumbi", "Afogados", "Areias", "Barro", "Bongi", "Caçote", "Coqueiral", "Curado", "Estância", "Jardim São Paulo", "Jiquiá", "Mangueira", "Mustardinha", "Sancho", "San Martin", "Tejipió", "Totó", "Boa Viagem", "Brasília Teimosa", "Imbiribeira", "Ipsep", "Pina", "Alto José Bonifácio", "Alto José do Pinho", "Brejo da Guabiraba", "Brejo do Beberibe", "Córrego do Jenipapo", "Guabiraba", "Macaxeira", "Mangabeira", "Morro da Conceição", "Nova Descoberta", "Passarinho", "Pau Ferro", "Vasco da Gama", "Cohab", "Ibura", "Jordão"], "Olinda": ["Águas Compridas", "Aguazinha", "Alto da Bondade", "Alto da Conquista", "Alto Jardim Conquista", "Alto da Nação", "Alto Nova Olinda", "Alto do Sol Nascente", "Amaro Branco", "Amparo", "Bairro Novo", "Bonsucesso", "Bultrins", "Casa Caiada", "Caixa d'Água", "Carmo", "Cidade Tabajara", "Córrego do Abacaxi", "Fragoso", "Guadalupe", "Jardim Atlântico", "Jardim Brasil", "Jardim Fragoso", "Jatobá", "Milagres", "Monte", "Ouro Preto", "Passarinho", "Peixinhos", "Rio Doce", "Salgadinho", "Santa Tereza", "São Benedito", "Sapucaia", "Sítio Novo", "Tabajara", "Umuarama", "Varadouro", "Vila Popular"], "Jaboatão dos Guararapes": ["Barra de Jangada", "Bulhões", "Cajueiro Seco", "Candeias", "Cavaleiro", "Centro", "Comportas", "Curado", "Curado I", "Curado II", "Curado III", "Curado IV", "Dois Carneiros", "Engenho Velho", "Floriano", "Guararapes", "Jardim Jordão", "Jardim Piedade", "Manassu", "Marcos Freire", "Muribeca", "Muribequinha", "Piedade", "Prazeres", "Rio das Velhas", "Santana", "Santo Aleixo", "Socorro", "Sucupira", "Vargem Fria", "Vila Rica", "Vista Alegre", "Zumbi do Pacheco"], "Paulista": ["Arthur Lundgren I", "Arthur Lundgren II", "Aurora", "Centro", "Cidade Tabajara", "Engenho Maranguape", "Enseadinha", "Fragoso", "Jaguarana", "Jaguaribe", "Janga", "Jardim Maranguape", "Jardim Paulista", "Jardim Paulista Alto", "Jardim Paulista Baixo", "Jardim Velho", "Maranguape I", "Maranguape II", "Maria Farinha", "Mirueira", "Nobre", "Nossa Senhora da Conceição", "Nossa Senhora do Ó", "Paratibe", "Parque do Janga", "Pau Amarelo", "Poty", "Tabajara", "Vila Torres Galvão"], "Camaragibe": ["Alberto Maia", "Aldeia", "Aldeia de Baixo", "Aldeia dos Camarás", "Alto da Boa Vista", "Alto Santo Antônio", "Araçá", "Areeiro", "Bairro dos Estados", "Bairro Novo", "Bairro Novo do Carmelo", "Borralho", "Celeiro das Alegrias Futuras", "Centro", "Céu Azul", "Cosme e Damião", "Estação Nova", "Jardim Primavera", "João Paulo II", "Nazaré", "Oitenta", "Santa Mônica", "Santa Tereza", "Santana", "São João", "São João e São Paulo", "São Paulo", "São Pedro", "Tabatinga", "Timbi", "Vale das Pedreiras", "Vera Cruz", "Viana", "Vila da Fábrica", "Vila da Inabi"]};
 function cidadeDe(i){if(i.cidade)return i.cidade;return i.b.includes("Olinda")?"Olinda":"Recife"}
 function bairroDe(i){
@@ -225,10 +234,29 @@ function bairroDe(i){
 }
 function destino(i){return i.b+", PE"}
 function origem(){var c=document.getElementById("cidade").value,b=document.getElementById("bairro").value;return (b&&b!=="Todos os bairros"?b+", ":"")+c+", PE"}
+var PLANOS_CONFIRMADOS=["Unimed","Hapvida","Amil","Bradesco Saúde","SulAmérica"];
+function lugarConfirmado(i){return i.planos.some(function(p){return PLANOS_CONFIRMADOS.includes(p)})}
+function cidadesComLugar(){
+ var ordem=["Recife","Olinda","Jaboatão dos Guararapes","Paulista","Camaragibe"];
+ var presentes=[...new Set(EXEMPLOS.filter(lugarConfirmado).map(cidadeDe))];
+ return ordem.filter(function(c){return presentes.includes(c)})
+  .concat(presentes.filter(function(c){return !ordem.includes(c)}).sort(function(a,b){return a.localeCompare(b,"pt-BR")}));
+}
+function bairrosComLugar(cidade){
+ return [...new Set(EXEMPLOS.filter(function(i){return lugarConfirmado(i)&&cidadeDe(i)===cidade})
+  .map(bairroDe).filter(Boolean))].sort(function(a,b){return a.localeCompare(b,"pt-BR")});
+}
+function montarCidades(){
+ var sel=document.getElementById("cidade");
+ var atual=sel.value;
+ var cs=cidadesComLugar();
+ sel.innerHTML=cs.map(function(c){return '<option>'+c+'</option>'}).join("");
+ sel.value=cs.includes(atual)?atual:(cs.includes("Recife")?"Recife":cs[0]);
+}
 function montarBairros(){
  var cidade=document.getElementById("cidade").value;
  var atual=document.getElementById("bairro").value;
- var bs=(BAIRROS_POR_CIDADE[cidade]||[]).slice().sort(function(a,b){return a.localeCompare(b,"pt-BR")});
+ var bs=bairrosComLugar(cidade);
  var sel=document.getElementById("bairro");
  sel.innerHTML='<option>Todos os bairros</option>'+bs.map(function(b){return '<option>'+b+'</option>'}).join("");
  sel.value=bs.includes(atual)?atual:"Todos os bairros";
@@ -249,5 +277,5 @@ function buscar(){
 }
 document.getElementById("cidade").addEventListener("change",function(){montarBairros();buscar()});
 ["plano","tipo","bairro"].forEach(function(id){document.getElementById(id).addEventListener("change",buscar)});
-montarBairros();buscar();
+montarCidades();montarBairros();buscar();
 </script><div style="text-align:center;padding:16px"><button onclick="instalarAndroid()" style="padding:14px 20px;border-radius:12px;border:0;background:#0f4c5c;color:#fff;font-size:18px;margin:4px">📲 Baixar no Android</button><button onclick="alert('No iPhone: abra no Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.')" style="padding:14px 20px;border-radius:12px;border:0;background:#14532d;color:#fff;font-size:18px;margin:4px">🍎 Baixar no iPhone (iOS)</button></div><script>let deferred;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e});function instalarAndroid(){if(deferred){deferred.prompt()}else{alert("No Android: abra no Chrome, toque nos três pontinhos e em Instalar aplicativo / Adicionar à tela inicial.")}}if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}</script></body></html>
